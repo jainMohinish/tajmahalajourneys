@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taj Mahal Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <!-- OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+
+        <!-- Top Bar -->
+        <div class="nav-topbar">
+            <div class="nav-topbar-left">
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="tel:+915622226431">+91 562 222 6431</a>
+                </div>
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <a href="mailto:hello@tajexplore.com">hello@tajexplore.com</a>
+                </div>
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-clock"></i> Mon–Sat: 6 AM – 8 PM
+                </div>
+            </div>
+            <div class="nav-topbar-right">
+                <a class="social-icon" href="#" title="Facebook">f</a>
+                <a class="social-icon" href="#" title="Instagram">◈</a>
+                <a class="social-icon" href="#" title="YouTube">▶</a>
+                <a class="social-icon" href="#" title="Twitter">𝕏</a>
+                <a class="social-icon" href="#" title="WhatsApp">💬</a>
+            </div>
+        </div>
+
+        <!-- Main Bar -->
+        <div class="nav-mainbar">
+
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.png" alt="Taj Mahal Journey Logo" class="nav-logo-img">
+            </a>
+
+            <ul class="nav-links" id="desktopNav">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li class="nav-dropdown">
+                    <a href="category-page.html" class="nav-dropdown-toggle">Tour Packages <i
+                            class="fas fa-chevron-down nav-arrow"></i></a>
+                    <ul class="nav-dropdown-menu" id="desktopCatMenu">
+                        <li><a href="category-page.html"><i class="fas fa-layer-group"></i> All Tours</a></li>
+                    </ul>
+                </li>
+                <!-- <li><a href="#experiences">Experiences</a></li> -->
+                <li><a href="">Reviews</a></li>
+                <li><a href="#">Contact</a></li>
+                <!-- <li><a href="#">Our Branches</a></li> -->
+            </ul>
+
+            <div class="nav-right">
+                <button class="nav-icon-btn" title="Wishlist">♡</button>
+                <!-- <button class="nav-icon-btn" title="Account">👤</button> -->
+                <button class="nav-btn">+ Plan Your Trip</button>
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#" onclick="closeMenu()">🏠 Home</a>
+            <a href="#tours" onclick="closeMenu()">🎟️ About</a>
+            <a href="category-page.html" onclick="closeMenu()">All Tours</a>
+            <div class="mob-cat-list" id="mobileCatMenu"></div>
+            <!-- <a href="#experiences" onclick="closeMenu()">✨ Experiences</a> -->
+            <a href="#reviews" onclick="closeMenu()">⭐ Reviews</a>
+            <a href="#about" onclick="closeMenu()">🕌 Contact</a>
+            <!-- <a href="#" onclick="closeMenu()">🏢 Our Branches</a> -->
+            <button class="mob-book-btn" onclick="closeMenu()">+ Plan Your Trip</button>
+        </div>
+
+    </nav>
+
+    <!-- <div class="mobile-menu" id="mobileMenu">
+        <a href="#tours" onclick="closeMenu()">Tours & Tickets</a>
+        <a href="#sights" onclick="closeMenu()">Nearby Sights</a>
+        <a href="#experiences" onclick="closeMenu()">Experiences</a>
+        <a href="#reviews" onclick="closeMenu()">Reviews</a>
+        <a href="#about" onclick="closeMenu()">About Taj Mahal</a>
+        <button class="nav-btn">Book Now</button>
+    </div> -->
+
+    <!-- HERO SLIDER -->
+    <section class="hero">
+
+        <!-- Slide -->
+        <div class="slide active" id="slide0">
+            <img class="slide-img" src="images/herobanner.jpg" alt="Taj Mahal at golden hour"
+                onerror="this.src='https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1400&q=80'">
+            <div class="slide-overlay"></div>
+        </div>
+
+        <!-- All content on top of image -->
+        <div class="hero-content">
+
+            <!-- Badge -->
+            <!-- <span class="hero-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#f0c060" aria-hidden="true">
+                    <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                UNESCO World Heritage Site
+            </span> -->
+
+            <!-- Heading — one line -->
+            <h1 class="hero-title">The Taj Mahal, Agra</h1>
+
+            <!-- Search Box -->
+            <div class="hero-search-wrap">
+
+                <!-- Tabs -->
+                <!-- <div class="hero-search-tabs">
+                    <button class="hstab active" onclick="setHeroTab(this)">Tours &amp; Tickets</button>
+                    <button class="hstab" onclick="setHeroTab(this)">Private Tours</button>
+                    <button class="hstab" onclick="setHeroTab(this)">Sunrise Tours</button>
+                </div> -->
+
+                <!-- Bar -->
+                <div class="hero-search-bar">
+
+                    <div class="hs-field hs-field--main">
+                        <svg class="hs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <div class="hs-inner">
+                            <span class="hs-label">Where to</span>
+                            <input type="text" class="hs-input" placeholder="Search tours, experiences...">
+                        </div>
+                    </div>
+
+                    <div class="hs-divider"></div>
+
+                    <div class="hs-field">
+                        <svg class="hs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <div class="hs-inner">
+                            <span class="hs-label">Date</span>
+                            <input type="text" class="hs-input" placeholder="Any date">
+                        </div>
+                    </div>
+
+                    <div class="hs-divider"></div>
+
+                    <div class="hs-field">
+                        <svg class="hs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <div class="hs-inner">
+                            <span class="hs-label">Guests</span>
+                            <input type="text" class="hs-input" placeholder="2 adults">
+                        </div>
+                    </div>
+
+                    <button class="hs-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        Search
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Stats Pills -->
+            <div class="hero-stats">
+                <div class="hstat">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#f0c060" aria-hidden="true">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <strong>4.9/5</strong><span>Rating</span>
+                </div>
+                <div class="hstat">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                    <strong>32,340</strong><span>Reviews</span>
+                </div>
+                <div class="hstat">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)"
+                        stroke-width="2" aria-hidden="true">
+                        <path
+                            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z" />
+                    </svg>
+                    <strong>200+</strong><span>Booked Last Week</span>
+                </div>
+                <div class="hstat">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <strong>2–3 hrs</strong><span>Avg Duration</span>
+                </div>
+            </div>
+
+        </div><!-- /hero-content -->
+
+    </section>
+
+
+
+
+
+    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
+    <!-- <section class="section">
+        <div class="heading">
+            <h2>Top Picks · Private Car Tours</h2>
+            <p>Discover handpicked experiences crafted for unforgettable journeys.</p>
+        </div>
+
+        <div class="tours-grid">
+
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Private Car • From Delhi</div>
+                        <div class="title">From Delhi: Private Taj Mahal & Agra Day Trip with Transfers</div>
+                        <div class="meta"><span>⭐ 4.9</span><span>⏱ 12h</span></div>
+                        <div class="bottom">
+                            <div class="price">$2.36</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Private Car • 5★ Meal</div>
+                        <div class="title">From Delhi: Private Taj Mahal & Agra Day Tour with 5★ Meal</div>
+                        <div class="meta"><span>⭐ 4.9</span><span>⏱ 13h</span></div>
+                        <div class="bottom">
+                            <div class="price">$5.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Gatimaan Express</div>
+                        <div class="title">From Delhi: Taj Mahal & Agra Tour by Gatimaan Express Train</div>
+                        <div class="meta"><span>⭐ 4.9</span><span>⏱ 11.5h</span></div>
+                        <div class="bottom">
+                            <div class="price">$13.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Walking • Sunrise</div>
+                        <div class="title">Taj Mahal: Express Entry Ticket for Sunrise Tour with Guide</div>
+                        <div class="meta"><span>⭐ 4.8</span><span>⏱ 3h</span></div>
+                        <div class="bottom">
+                            <div class="price">$76.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Boat Ride</div>
+                        <div class="title">Taj Mahal Back View Yamuna Boat Ride Tour with Agra Fort</div>
+                        <div class="meta"><span>⭐ 5.0</span><span>⏱ 4h</span></div>
+                        <div class="bottom">
+                            <div class="price">$68.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="images/sunrisetourpackage.jpg">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Tuk Tuk Sunset</div>
+                        <div class="title">Taj Mahal Sunset Tour by Tuk Tuk with Private Guide</div>
+                        <div class="meta"><span>⭐ 4.9</span><span>⏱ 3h</span></div>
+                        <div class="bottom">
+                            <div class="price">$16.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">Golden Triangle</div>
+                        <div class="title">From Delhi: Private 5-Day Golden Triangle Tour</div>
+                        <div class="meta"><span>⭐ 4.9</span><span>⏱ 5 Days</span></div>
+                        <div class="bottom">
+                            <div class="price">$200.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80">
+                <div class="overlay">
+                    <div class="badge">⭐ Top Pick</div>
+                    <div class="content">
+                        <div class="category">By Flight</div>
+                        <div class="title">Hyderabad to Taj Mahal Day Tour with Return Flights</div>
+                        <div class="meta"><span>⭐ 5.0</span><span>⏱ Full Day</span></div>
+                        <div class="bottom">
+                            <div class="price">$525.00</div><a href="#" class="btn">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hidden-cards" id="more">
+            <div class="tours-grid">
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Private Car • From Delhi</div>
+                            <div class="title">From Delhi: Private Taj Mahal & Agra Day Trip with Transfers</div>
+                            <div class="meta"><span>⭐ 4.9</span><span>⏱ 12h</span></div>
+                            <div class="bottom">
+                                <div class="price">$2.36</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Private Car • 5★ Meal</div>
+                            <div class="title">From Delhi: Private Taj Mahal & Agra Day Tour with 5★ Meal</div>
+                            <div class="meta"><span>⭐ 4.9</span><span>⏱ 13h</span></div>
+                            <div class="bottom">
+                                <div class="price">$5.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Gatimaan Express</div>
+                            <div class="title">From Delhi: Taj Mahal & Agra Tour by Gatimaan Express Train</div>
+                            <div class="meta"><span>⭐ 4.9</span><span>⏱ 11.5h</span></div>
+                            <div class="bottom">
+                                <div class="price">$13.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Walking • Sunrise</div>
+                            <div class="title">Taj Mahal: Express Entry Ticket for Sunrise Tour with Guide</div>
+                            <div class="meta"><span>⭐ 4.8</span><span>⏱ 3h</span></div>
+                            <div class="bottom">
+                                <div class="price">$76.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Boat Ride</div>
+                            <div class="title">Taj Mahal Back View Yamuna Boat Ride Tour with Agra Fort</div>
+                            <div class="meta"><span>⭐ 5.0</span><span>⏱ 4h</span></div>
+                            <div class="bottom">
+                                <div class="price">$68.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1598953431363-f93a6b0ae69b?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Tuk Tuk Sunset</div>
+                            <div class="title">Taj Mahal Sunset Tour by Tuk Tuk with Private Guide</div>
+                            <div class="meta"><span>⭐ 4.9</span><span>⏱ 3h</span></div>
+                            <div class="bottom">
+                                <div class="price">$16.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">Golden Triangle</div>
+                            <div class="title">From Delhi: Private 5-Day Golden Triangle Tour</div>
+                            <div class="meta"><span>⭐ 4.9</span><span>⏱ 5 Days</span></div>
+                            <div class="bottom">
+                                <div class="price">$200.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1477587458883-47145ed31d7b?w=800&q=80">
+                    <div class="overlay">
+                        <div class="badge">⭐ Top Pick</div>
+                        <div class="content">
+                            <div class="category">By Flight</div>
+                            <div class="title">Hyderabad to Taj Mahal Day Tour with Return Flights</div>
+                            <div class="meta"><span>⭐ 5.0</span><span>⏱ Full Day</span></div>
+                            <div class="bottom">
+                                <div class="price">$525.00</div><a href="#" class="btn">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-wrap">
+            <button class="load-btn" id="btn">See More</button>
+        </div>
+    </section> -->
+
+    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
+    <section class="tour-packages-section">
+        <div class="tour-container">
+
+            <div class="tour-heading">
+                <!-- <span>POPULAR TOURS</span> -->
+                <h2>Explore Our Best Taj Mahal Tours</h2>
+                <p>Choose from our handpicked private tours, sunrise tours, same day tours and Golden Triangle packages.
+                </p>
+            </div>
+
+            <div class="tour-grid">
+
+                <!-- CARD -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Best Seller</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • From Delhi</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Trip with Transfers</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.9 Rating
+                            <span>•</span>
+                            ⏱ 12 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$49</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate card -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • 5★ Meal</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Tour with 5★ Meal</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Gatimaan Express</div>
+
+                        <h3>From Delhi: Taj Mahal & Agra Tour by Gatimaan Express Train</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Walking • Sunrise</div>
+
+                        <h3>Taj Mahal: Express Entry Ticket for Sunrise Tour with Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Boat Ride</div>
+
+                        <h3>Taj Mahal Back View Yamuna Boat Ride Tour with Agra Fort</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Tuk Tuk Sunset</div>
+
+                        <h3>Taj Mahal Sunset Tour by Tuk Tuk with Private Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1477587458883-47145ed31d7b?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Golden Triangle</div>
+
+                        <h3>From Delhi: Private 5-Day Golden Triangle Tour</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Sunrise Tour</div>
+
+                        <h3>Taj Mahal Sunrise Tour With Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aur cards isi structure me add kar -->
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- cta -->
+    <!-- CTA SECTION -->
+    <!-- <section class="cta-section">
+        <div class="cta-overlay"></div>
+        <div class="cta-inner">
+            <span class="cta-tag">✈️ Ready to Explore?</span>
+            <h2 class="cta-title">Your Dream Taj Mahal Tour is Just One Click Away</h2>
+            <p class="cta-desc">Our travel experts are available 7 days a week — call, WhatsApp, or email us to plan
+                your perfect trip to the Taj Mahal.</p>
+            <div class="cta-buttons">
+                <a href="tel:+915622226431" class="cta-btn cta-btn--call">
+                    <span class="cta-btn-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </span>
+                    <div>
+                        <div class="cta-btn-label">Call Us</div>
+                        <div class="cta-btn-val">+91 562 222 6431</div>
+                    </div>
+                </a>
+                <a href="https://wa.me/915622226431" class="cta-btn cta-btn--whatsapp">
+                    <span class="cta-btn-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    <div>
+                        <div class="cta-btn-label">WhatsApp</div>
+                        <div class="cta-btn-val">Chat with Us</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- offer section -->
+
+
+    <!-- new cta-->
+    <section class="tm-cta-section">
+
+        <div class="tm-cta-overlay"></div>
+
+        <div class="tm-cta-container">
+
+            <span class="tm-cta-tag">
+                ✨ Plan Your Journey Today
+            </span>
+
+            <h2 class="tm-cta-title">
+                Your Dream Taj Mahal Tour is Just One Click Away
+            </h2>
+
+            <p class="tm-cta-desc">
+                Our travel experts are available 7 days a week — call or WhatsApp to plan your perfect trip
+                to the Taj Mahal.
+            </p>
+
+            <div class="tm-cta-buttons">
+
+                <a href="tel:+919999999999" class="tm-cta-btn tm-call-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    Call Us
+                </a>
+
+                <a href="https://wa.me/919999999999" class="tm-cta-btn tm-whatsapp-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 2nd tour packages -->
+    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
+    <section class="tour-packages-section">
+        <div class="tour-container">
+
+            <div class="tour-heading">
+                <!-- <span>POPULAR TOURS</span> -->
+                <h2>Explore Our Best Taj Mahal Tours</h2>
+                <p>Choose from our handpicked private tours, sunrise tours, same day tours and Golden Triangle packages.
+                </p>
+            </div>
+
+            <div class="tour-grid">
+
+                <!-- CARD -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Best Seller</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • From Delhi</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Trip with Transfers</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.9 Rating
+                            <span>•</span>
+                            ⏱ 12 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$49</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate card -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • 5★ Meal</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Tour with 5★ Meal</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Gatimaan Express</div>
+
+                        <h3>From Delhi: Taj Mahal & Agra Tour by Gatimaan Express Train</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Walking • Sunrise</div>
+
+                        <h3>Taj Mahal: Express Entry Ticket for Sunrise Tour with Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Boat Ride</div>
+
+                        <h3>Taj Mahal Back View Yamuna Boat Ride Tour with Agra Fort</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Tuk Tuk Sunset</div>
+
+                        <h3>Taj Mahal Sunset Tour by Tuk Tuk with Private Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1477587458883-47145ed31d7b?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Golden Triangle</div>
+
+                        <h3>From Delhi: Private 5-Day Golden Triangle Tour</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Sunrise Tour</div>
+
+                        <h3>Taj Mahal Sunrise Tour With Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aur cards isi structure me add kar -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- things to do  -->
+    <!-- THINGS TO DO SECTION -->
+    <section class="ttd-section">
+        <div class="ttd-inner">
+            <h2 class="ttd-title">Things to do near Taj Mahal</h2>
+
+            <div class="ttd-grid">
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">1</span>
+                        <span class="ttd-name">Things to do in Agra</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Agra is home to three UNESCO World Heritage Sites — Taj Mahal, Agra Fort, and Fatehpur
+                        Sikri. Explore Mughal history, taste local Petha sweets, and enjoy a sunset boat ride on the
+                        Yamuna River.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">2</span>
+                        <span class="ttd-name">Things to do in Delhi</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        India's capital offers Red Fort, Qutub Minar, India Gate, and vibrant markets like Chandni
+                        Chowk. A perfect starting point for your Taj Mahal journey via the Gatimaan Express.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">3</span>
+                        <span class="ttd-name">Things to do in Jaipur</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        The Pink City dazzles with Amber Fort, Hawa Mahal, and City Palace. Combine it with Agra on
+                        the Golden Triangle Tour for an unforgettable Rajasthan experience.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">4</span>
+                        <span class="ttd-name">Things to do in Mathura</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Just 58 km from Agra, Mathura is the birthplace of Lord Krishna. Visit Krishnajanmabhoomi
+                        Temple, attend the evening Ganga Aarti, and explore colorful ghats along the Yamuna.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">5</span>
+                        <span class="ttd-name">Things to do in Fatehpur Sikri</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A UNESCO World Heritage ghost city built by Emperor Akbar in 1571. Explore the Buland
+                        Darwaza — one of the world's largest gateways — and the stunning Mughal palace complex.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">6</span>
+                        <span class="ttd-name">Things to do in Vrindavan</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A sacred town 10 km from Mathura, filled with over 5,000 temples. The ISKCON temple and
+                        Banke Bihari Temple are must-visits, especially during Holi and Janmashtami celebrations.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">7</span>
+                        <span class="ttd-name">Things to do in Gwalior</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Only 120 km from Agra, Gwalior Fort is one of India's most magnificent hill forts. Don't
+                        miss the Sas-Bahu temples and the stunning Jai Vilas Palace museum.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">8</span>
+                        <span class="ttd-name">Things to do in Lucknow</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        The City of Nawabs is famous for Bara Imambara, Chota Imambara, and its world-renowned
+                        Awadhi cuisine. A great add-on destination for culture lovers visiting Uttar Pradesh.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">9</span>
+                        <span class="ttd-name">Things to do in Varanasi</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        One of the world's oldest living cities on the banks of the Ganges. Witness the magical
+                        Ganga Aarti at Dashashwamedh Ghat, take a sunrise boat ride, and explore ancient temples.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">10</span>
+                        <span class="ttd-name">Things to do in Orchha</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A hidden gem 230 km from Agra, Orchha has stunning medieval temples and palaces. The Ram
+                        Raja Temple and Jehangir Mahal are breathtaking examples of Bundela architecture.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- monuments -->
+    <!-- things to do  -->
+    <!-- THINGS TO DO SECTION -->
+    <!-- MONUMENTS SECTION -->
+    <section class="mon-section">
+        <div class="mon-inner">
+            <h2 class="mon-title">Popular Monuments to Visit in Agra</h2>
+
+            <div class="mon-grid">
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">1</span>
+                        <span class="mon-name">Taj Mahal</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">One of the Seven Wonders of the World, the Taj Mahal was built by Emperor
+                        Shah
+                        Jahan in memory of his wife Mumtaz Mahal. This white marble mausoleum is a UNESCO World
+                        Heritage
+                        Site and the most visited monument in India.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">2</span>
+                        <span class="mon-name">Agra Fort</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">A massive red sandstone fort on the banks of the Yamuna River, Agra Fort
+                        served as the main residence of the Mughal emperors. It is also a UNESCO World Heritage Site
+                        and
+                        offers stunning views of the Taj Mahal.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">3</span>
+                        <span class="mon-name">Fatehpur Sikri</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Built by Emperor Akbar in 1571, Fatehpur Sikri was the Mughal capital for
+                        14
+                        years. The Buland Darwaza — one of the world's largest gateways — and the Jama Masjid make
+                        it a
+                        must-visit UNESCO heritage site near Agra.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">4</span>
+                        <span class="mon-name">Mehtab Bagh</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located directly across the Yamuna River from the Taj Mahal, Mehtab Bagh
+                        (Moonlit Garden) offers the most spectacular sunset and full moon views of the Taj. It is
+                        believed Shah Jahan planned a black marble Taj Mahal here.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">5</span>
+                        <span class="mon-name">Itmad-ud-Daula (Baby Taj)</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Often called the Baby Taj, this beautiful mausoleum was built by Empress
+                        Nur
+                        Jahan for her father. It was the first Mughal structure to be entirely built in white marble
+                        with inlaid semi-precious stones, inspiring the Taj Mahal itself.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">6</span>
+                        <span class="mon-name">Akbar's Tomb, Sikandra</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located 10 km from Agra in Sikandra, the tomb of Emperor Akbar is a blend
+                        of
+                        Hindu, Islamic, and Christian architectural styles. The massive gateway decorated with white
+                        marble mosaics is a masterpiece of Mughal architecture.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">7</span>
+                        <span class="mon-name">Jama Masjid Agra</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Built in 1648 by Shah Jahan's daughter Jahanara Begum, the Jama Masjid of
+                        Agra
+                        is one of the largest mosques in India. Its stunning red sandstone and white marble
+                        construction
+                        can accommodate over 10,000 worshippers at once.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">8</span>
+                        <span class="mon-name">Chini Ka Rauza</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">A hidden gem in Agra, Chini Ka Rauza is the tomb of Allama Afzal Khan
+                        Mullah,
+                        a poet and prime minister of Shah Jahan. The monument is known for its exquisite
+                        Chinese-style
+                        glazed tile work — unique in all of Mughal architecture.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">9</span>
+                        <span class="mon-name">Ram Bagh</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Believed to be the oldest surviving Mughal garden in India, Ram Bagh was
+                        laid
+                        out by Emperor Babur in 1528. Situated on the Yamuna riverbank, this historic garden follows
+                        the
+                        classic Persian charbagh (four-garden) layout design.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">10</span>
+                        <span class="mon-name">Mariam's Tomb</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located in Sikandra near Agra, Mariam's Tomb is the resting place of
+                        Mariam-uz-Zamani, wife of Emperor Akbar and mother of Emperor Jahangir. The tomb is built in
+                        red
+                        sandstone with beautiful Mughal architectural details.</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- REVIEWS -->
+    <div class="reviews-section reveal" id="reviews">
+        <div class="rating-overview">
+            <div class="rating-overview">
+
+                <div class="rating-big">4.9</div>
+
+                <div class="rating-info">
+                    <div class="rating-stars-big">★★★★★</div>
+                    <div class="rating-heading">Outstanding</div>
+                    <div class="rating-total">
+                        Based on 32,340 verified reviews
+                    </div>
+                </div>
+
+                <!-- NEW RIGHT CONTENT -->
+
+                <div class="rating-trust">
+
+                    <h3>Trusted by Travelers Worldwide</h3>
+
+                    <p>
+                        Thousands of happy guests have explored the Taj Mahal
+                        with our expert guides, private transportation, and
+                        seamless booking experience.
+                    </p>
+
+                    <div class="trust-badges">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Verified Reviews
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            32K+ Travelers
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-star"></i>
+                            Top Rated Tours
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- <div class="rating-big">4.9</div>
+            <div class="rating-info">
+                <div class="rating-stars-big">★★★★★</div>
+                <div style="font-weight:700;color:var(--ink);margin-bottom:4px;font-size:16px">Outstanding</div>
+                <div class="rating-total">Based on 32,340 verified reviews</div>
+            </div> -->
+        </div>
+        <!-- awards -->
+        <!-- AWARDS SECTION -->
+        <section class="awards-section">
+            <div class="awards-inner">
+
+                <div class="awards-row">
+
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="images/Viator.png" alt="TripAdvisor">
+                        </div>
+                        <!-- <div class="award-label">Travellers' Choice 2025</div> -->
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="images/viator2024.png" alt="TripAdvisor Award">
+                        </div>
+                        <!-- <div class="award-label">Best Tour Operator 2024</div> -->
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="images/viator2025.avif" alt="Certificate of Excellence">
+                        </div>
+                        <!-- <div class="award-label">Certificate of Excellence</div> -->
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="images/trip2020.webp" alt="Top Rated">
+                        </div>
+
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="images/trip2025.png" alt="Hall of Fame">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+        <div class="reviews-grid">
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar">T</div>
+                    <div>
+                        <div class="review-name">Thomas</div>
+                        <div class="review-date">19 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">Simply saw everything, without stress — it was great. The guide was
+                    knowledgeable and the private car made everything so smooth.</div>
+                <div class="review-tour">Delhi: Private Taj Mahal Day Trip with Transfers</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#4fc3f7;color:#0f1923">N</div>
+                    <div>
+                        <div class="review-name">Noelle</div>
+                        <div class="review-date">19 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">We were picked up early and taken to the Taj Mahal. Everything went
+                    smoothly and we were able to enter quickly to watch the sunrise. Breathtaking photos, amazing
+                    guide!</div>
+                <div class="review-tour">Taj Mahal Sunrise & City Sightseeing Tour</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#16a34a;color:#fff">A</div>
+                    <div>
+                        <div class="review-name">Ankit</div>
+                        <div class="review-date">18 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">Our guide Pushpendra's knowledge of Mughal history was incredibly detailed
+                    yet so engaging. He made us experience not just the monument, but the emotion and grandeur
+                    behind it.</div>
+                <div class="review-tour">Agra: Skip-the-Line Taj Mahal & Agra Fort Private Tour</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#e53e3e;color:#fff">L</div>
+                    <div>
+                        <div class="review-name">Leo</div>
+                        <div class="review-date">18 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">Our guide Viny is an amazing photographer — he knows exactly where the best
+                    angles are and how to avoid the crowds. I walked away with incredible footage of the Taj. Worth
+                    every penny!</div>
+                <div class="review-tour">Agra: Taj Mahal, Agra Fort & Baby Taj Guided Day Tour</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#7c3aed;color:#fff">A</div>
+                    <div>
+                        <div class="review-name">Amira</div>
+                        <div class="review-date">19 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">Seeing the Taj Mahal at sunset was a glimpse I will never forget. My guide
+                    showed me the best angles for gorgeous photos. I highly recommend Taj Explore!</div>
+                <div class="review-tour">Agra Evening Tour with Sunset View of Taj Mahal</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#0891b2;color:#fff">A</div>
+                    <div>
+                        <div class="review-name">Antoine</div>
+                        <div class="review-date">18 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">This morning I understood why the Taj Mahal is a Wonder of the World. You
+                    have to see it to believe it. Highly recommended to take the tour with a guide!</div>
+                <div class="review-tour">Taj Mahal Sunrise Tour with Skip-the-Line Entry</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#0891b2;color:#fff">A</div>
+                    <div>
+                        <div class="review-name">Antoine</div>
+                        <div class="review-date">18 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">This morning I understood why the Taj Mahal is a Wonder of the World. You
+                    have to see it to believe it. Highly recommended to take the tour with a guide!</div>
+                <div class="review-tour">Taj Mahal Sunrise Tour with Skip-the-Line Entry</div>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="review-avatar" style="background:#0891b2;color:#fff">A</div>
+                    <div>
+                        <div class="review-name">Antoine</div>
+                        <div class="review-date">18 May 2026</div>
+                    </div>
+                    <div class="review-stars" style="margin-left:auto">★★★★★</div>
+                </div>
+                <div class="review-text">This morning I understood why the Taj Mahal is a Wonder of the World. You
+                    have to see it to believe it. Highly recommended to take the tour with a guide!</div>
+                <div class="review-tour">Taj Mahal Sunrise Tour with Skip-the-Line Entry</div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- client gallery -->
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <div class="gallery-inner">
+
+            <div class="gallery-header">
+                <!-- <span class="gallery-tag">📸 Client Gallery</span> -->
+                <h2 class="gallery-title">Memories from Our Travellers</h2>
+                <p class="gallery-sub">Real photos shared by our happy customers from their Taj Mahal experience.
+                </p>
+            </div>
+
+            <div class="gallery-slider-wrap">
+                <div class="gallery-grid" id="galleryGrid">
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip1.jpeg" alt="Taj Mahal">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Rahul & Priya</div>
+                                <div class="gallery-loc">📍 Agra, India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clinettrip2.jpg" alt="Sunrise Tour">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Thomas & Family</div>
+                                <div class="gallery-loc">📍 Sunrise Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip3.jpeg" alt="Taj View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Amira & Leon</div>
+                                <div class="gallery-loc">📍 Taj Mahal Gate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip4.jpeg" alt="Agra Fort">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Noelle & Mike</div>
+                                <div class="gallery-loc">📍 Agra Fort</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip5.jpg" alt="Golden Triangle">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Antoine & Sophie</div>
+                                <div class="gallery-loc">📍 Golden Triangle Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip6.png" alt="Yamuna View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Ankit & Neha</div>
+                                <div class="gallery-loc">📍 Yamuna Boat Ride</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip7.jpeg" alt="Tour Group">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Leo & Friends</div>
+                                <div class="gallery-loc">📍 Group Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip8.jpeg" alt="Mughal Garden">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Amara & James</div>
+                                <div class="gallery-loc">📍 Mughal Garden</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- <div class="gallery-cta">
+                <p>Share your Taj Mahal moments with us!</p>
+                <a href="#" class="gallery-cta-btn">📸 Tag @TajExplore</a>
+            </div> -->
+
+        </div>
+    </section>
+
+    <!-- faq -->
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="faq-inner">
+
+            <!-- Left Image -->
+            <div class="faq-img-col">
+                <div class="faq-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80"
+                        alt="Taj Mahal FAQ">
+                    <div class="faq-img-badge">
+                        <span class="faq-badge-num">4.9★</span>
+                        <span class="faq-badge-text">Rated by 32,000+ travellers</span>
+                    </div>
+                    <div class="faq-img-card">
+                        <div class="faq-card-icon">🕌</div>
+                        <div>
+                            <div class="faq-card-title">Taj Mahal, Agra</div>
+                            <div class="faq-card-sub">UNESCO World Heritage Site</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right FAQ -->
+            <div class="faq-content-col">
+                <span class="faq-tag">❓ Have Questions?</span>
+                <h2 class="faq-title">Frequently Asked Questions</h2>
+                <p class="faq-sub">Everything you need to know before visiting the Taj Mahal.</p>
+
+                <div class="faq-list">
+
+                    <div class="faq-item open">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>What are the Taj Mahal visiting hours?</span>
+                            <span class="faq-icon">−</span>
+                        </div>
+                        <div class="faq-a">
+                            The Taj Mahal is open from sunrise to sunset, six days a week. It remains closed every
+                            Friday for prayers. Timings are approximately 6:00 AM to 6:30 PM. The monument is also
+                            open
+                            on 5 nights around the full moon for night viewing.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>How much does the Taj Mahal entry ticket cost?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            Entry fees are ₹50 for Indian nationals and ₹1,100 for foreign tourists. An additional
+                            ₹200
+                            is charged to enter the main mausoleum. Children under 15 years enter free of charge.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>What is the best time to visit the Taj Mahal?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            The best time to visit is October to March when the weather is pleasant. Early morning
+                            at
+                            sunrise is the most magical time — fewer crowds and beautiful golden light. Avoid
+                            visiting
+                            in summer (April–June) due to extreme heat.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>How do I get from Delhi to Agra?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            The most popular option is the Gatimaan Express train — India's fastest train that
+                            covers
+                            Delhi to Agra in just 1 hour 40 minutes. You can also hire a private car (3–4 hours) or
+                            take
+                            a bus via the Yamuna Expressway.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>Can I book a private guide for the Taj Mahal?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            Yes! We offer certified private guides who are deeply knowledgeable about Mughal history
+                            and
+                            architecture. Private guides provide a personalized experience and help you avoid the
+                            crowds
+                            efficiently.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>Is photography allowed inside the Taj Mahal?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            Photography is allowed in the gardens and exterior areas. Inside the main mausoleum,
+                            photography is restricted. Tripods, selfie sticks, and drone cameras are not permitted
+                            anywhere inside the complex.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">
+                            <span>What is the cancellation policy?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-a">
+                            Most of our tours offer free cancellation up to 24 hours before the start time. Some
+                            special
+                            tours like sunrise packages may have different policies. Full refunds are processed
+                            within
+                            5–7 business days.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer>
+        <div class="footer-glow-1"></div>
+        <div class="footer-glow-2"></div>
+
+        <!-- Newsletter Band -->
+        <div class="footer-newsletter">
+            <div class="footer-nl-inner">
+                <div class="footer-nl-text">
+                    <h3>Get exclusive tour deals & travel tips</h3>
+                    <p>Join 50,000+ travellers who receive early-bird offers, hidden gems, and Taj Mahal travel
+                        guides
+                        every week.</p>
+                </div>
+                <div class="footer-nl-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button>Subscribe →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-grid">
+
+                <!-- Brand column -->
+                <div>
+                    <div class="footer-brand-logo">
+                        <div class="footer-logo-icon">🕌</div>
+                        <div class="footer-brand-name">Taj Mahal<span>Journey</span></div>
+                    </div>
+                    <p class="footer-brand-desc">Your trusted gateway to the Taj Mahal and Agra's magnificent Mughal
+                        heritage. Curated tours, skip-the-line access, and memories that last a lifetime.</p>
+                    <div class="footer-social">
+                        <div class="s-btn" title="Facebook">f</div>
+                        <div class="s-btn" title="Instagram">◈</div>
+                        <div class="s-btn" title="Twitter">𝕏</div>
+                        <div class="s-btn" title="YouTube">▶</div>
+                        <div class="s-btn" title="LinkedIn">in</div>
+                    </div>
+                    <div class="footer-awards">
+                        <div class="award-badge"><span class="aw-icon">🏅</span> Best Tour Operator 2025</div>
+                        <div class="award-badge"><span class="aw-icon">✅</span> Govt. Certified Guides</div>
+                        <div class="award-badge"><span class="aw-icon">🛡️</span> Safe Travel Verified</div>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div>
+                    <div class="footer-col-title">Explore</div>
+                    <ul class="footer-links">
+                        <li><a href="#">🎟️ Tours & Tickets</a></li>
+                        <li><a href="#">🌅 Sunrise Tours</a></li>
+                        <li><a href="#">🔒 Private Tours</a></li>
+                        <li><a href="#">🏰 Golden Triangle</a></li>
+                        <li><a href="#">🌙 Night Tours</a></li>
+                        <li><a href="#">🚂 Train Packages</a></li>
+                        <li><a href="#">🚤 Boat Cruises</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press & Media</a></li>
+                        <li><a href="#">Travel Blog</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                        <li><a href="#">Partner with Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <div class="footer-col-title">Contact Us</div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-val">+91 562 222 6431</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-val">hello@tajexplore.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-label">Address</div>
+                            <div class="contact-val">Tajganj, Agra, UP 282001, India</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <div class="contact-label">Hours</div>
+                            <div class="contact-val">Mon–Sat: 6 AM – 8 PM IST</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="footer-divider">
+
+            <!-- Payment row -->
+            <div class="footer-pay-row">
+                <span class="pay-label">We Accept</span>
+                <div class="pay-icons">
+                    <div class="pay-icon">VISA</div>
+                    <div class="pay-icon">MC</div>
+                    <div class="pay-icon">AMEX</div>
+                    <div class="pay-icon">PayPal</div>
+                    <div class="pay-icon">GPay</div>
+                    <div class="pay-icon">UPI</div>
+                    <div class="pay-icon">Klarna</div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="footer-bottom">
+                <div class="footer-copy">
+                    © 2026 TajMahal Journey. All rights reserved. ·
+                    <a href="#">Privacy Policy</a> ·
+                    <a href="#">Terms</a>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Sitemap</a>
+                    <a href="#">Cookie Settings</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <button class="footer-lang">🌐 EN / USD $</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // const btn = document.getElementById('btn');
+        // const more = document.getElementById('more');
+        // btn.onclick = () => {
+        //     if (more.style.display === 'block') {
+        //         more.style.display = 'none';
+        //         btn.innerText = 'See More';
+        //     } else {
+        //         more.style.display = 'block';
+        //         btn.innerText = 'Show Less';
+        //     }
+        // }
+
+        // NAVBAR
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').style.boxShadow =
+                window.scrollY > 20 ? '0 4px 20px rgba(0,0,0,0.12)' : '0 2px 12px rgba(0,0,0,0.09)';
+        });
+
+        // MOBILE MENU
+        // ── NAVBAR HAMBURGER ──
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const ham = document.getElementById('hamburger');
+            const overlay = document.getElementById('menuOverlay');
+            const isOpen = menu.classList.toggle('open');
+            ham.classList.toggle('open', isOpen);
+            overlay.classList.toggle('show', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('menuOverlay').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+        // Scroll pe navbar shadow
+        window.addEventListener('scroll', function () {
+            document.getElementById('navbar').style.boxShadow =
+                window.scrollY > 10
+                    ? '0 4px 20px rgba(0,0,0,0.13)'
+                    : '0 2px 12px rgba(0,0,0,0.09)';
+        });
+
+        // FILTER
+        function filterTours(el, cat) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.querySelectorAll('.tour-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+        }
+
+        // WISHLIST
+        function toggleWishlist(btn) {
+            btn.classList.toggle('liked');
+            btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+        }
+
+        // CHIPS
+        document.querySelectorAll('.exp-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.exp-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+        });
+
+        // SCROLL REVEAL
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = `${(i % 4) * 0.07}s`;
+            obs.observe(el);
+        });
+
+        // 
+        (function () {
+            const bg = document.getElementById('bgScroller');
+            let ticking = false;
+
+            function updateParallax() {
+                const section = document.getElementById('ctaSection');
+                const rect = section.getBoundingClientRect();
+                const scrolled = -rect.top;
+                bg.style.transform = 'translateY(' + (scrolled * 0.35) + 'px)';
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
+
+        // things to do
+        function toggleTTD(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            // Sab band karo pehle
+            document.querySelectorAll('.ttd-item').forEach(i => i.classList.remove('open'));
+            // Agar pehle band tha toh open karo
+            if (!isOpen) item.classList.add('open');
+        }
+        // faq
+        function toggleFAQ(el) {
+            const item = el.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.faq-icon').textContent = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                el.querySelector('.faq-icon').textContent = '−';
+            }
+        }
+
+        // monuemts
+        function toggleMon(header) {
+            const item = header.parentElement;
+            const grid = item.closest('.mon-grid');
+            const isOpen = item.classList.contains('open');
+            grid.querySelectorAll('.mon-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.mon-icon').textContent = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                header.querySelector('.mon-icon').textContent = '−';
+            }
+        }
+
+        // gallery js
+        // ── GALLERY SLIDER ──
+        (function () {
+            const itemsPerSlide = window.innerWidth <= 860 ? 2 : 4;
+            let currentSlide = 0;
+            const items = document.querySelectorAll('#galleryGrid .gallery-item');
+            const dots = document.querySelectorAll('#galleryDots .gallery-dot');
+            const totalSlides = Math.ceil(items.length / itemsPerSlide);
+
+            function showSlide(n) {
+                currentSlide = (n + totalSlides) % totalSlides;
+                items.forEach((item, i) => {
+                    const start = currentSlide * itemsPerSlide;
+                    item.classList.toggle('g-visible', i >= start && i < start + itemsPerSlide);
+                });
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+            }
+
+            window.goGallery = function (n) {
+                clearInterval(galleryTimer);
+                showSlide(n);
+                galleryTimer = setInterval(() => showSlide(currentSlide + 1), 3000);
+            };
+
+            showSlide(0);
+            var galleryTimer = setInterval(() => showSlide(currentSlide + 1), 3000);
+        })();
+    </script>
+    <script src="js/api.js"></script>
+    <script src="js/home-dynamic.js"></script>
+</body>
+
+</html>

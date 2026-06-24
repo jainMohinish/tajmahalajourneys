@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Taj Mahal Journeys</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ════════ LOGIN SCREEN ════════ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-bg">
+    <div class="login-bg-pattern"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-emblem"><i class="fa-solid fa-mosque"></i></div>
+      <h1>Taj Mahal Journeys</h1>
+      <p>Studio Dashboard</p>
+    </div>
+    <form id="loginForm" class="login-form">
+      <div id="loginError" class="login-error" style="display:none;"></div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="admin@tajmahaljourneys.com" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+          <button type="button" class="pw-toggle" id="pwToggle"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="loginBtn">
+        <span>Sign In</span>
+        <i class="fa-solid fa-arrow-right-long"></i>
+      </button>
+    </form>
+    <div class="login-foot">Authorized personnel only · Taj Mahal Journeys © <span id="loginYear"></span></div>
+  </div>
+</div>
+
+<!-- ════════ APP SHELL ════════ -->
+<div id="app" class="app-shell" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-emblem"><i class="fa-solid fa-mosque"></i></div>
+      <div class="sidebar-brand-text">
+        <strong>Taj Mahal</strong>
+        <span>Journeys</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button>
+      <button class="nav-item" data-view="itineraries"><i class="fa-solid fa-map-location-dot"></i><span>Itineraries</span></button>
+      <button class="nav-item" data-view="categories"><i class="fa-solid fa-layer-group"></i><span>Categories</span></button>
+      <button class="nav-item" data-view="seo"><i class="fa-solid fa-magnifying-glass-chart"></i><span>SEO Manager</span></button>
+      <button class="nav-item" data-view="settings"><i class="fa-solid fa-user-gear"></i><span>Settings</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a href="/index.html" target="_blank" class="view-site-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+      <button class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title">
+        <h2 id="viewTitle">Dashboard</h2>
+        <p id="viewSubtitle">Welcome back — here's what's happening today.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-chip">
+          <div class="admin-avatar" id="topAvatar">A</div>
+          <div class="admin-chip-text">
+            <strong id="topAdminName">Admin</strong>
+            <span id="topAdminRole">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="view-container" id="viewContainer">
+      <!-- views injected by js/admin.js -->
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toastBox" class="toast-box"></div>
+
+<script src="js/admin-api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

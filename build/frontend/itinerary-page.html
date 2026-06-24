@@ -1,0 +1,3913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Same Day Taj Mahal Tour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gold: #a28046;
+            --gold-light: #c9a55a;
+            --gold-pale: #fdf6e9;
+            --ink: #0f1923;
+            --ink2: #1c2b38;
+            --text: #2c3e50;
+            --text-muted: #6b7f90;
+            --white: #ffffff;
+            --surface: #f8f6f2;
+            --border: #e5ddd0;
+            --green: #16a34a;
+            --red: #e53e3e;
+            --radius: 14px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: white;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ─── HERO ─── */
+        .itin-hero-wrap {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .itin-hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 120px 24px 0;
+        }
+
+        /* ══════════════════════════════
+       TITLE BLOCK  (above photos)
+    ══════════════════════════════ */
+        .itin-hero-title-block {
+            margin-bottom: 18px;
+        }
+
+        .itin-hero-toprow {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Gold pill badge */
+        .itin-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            padding: 4px 13px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Package / tour name */
+        .itin-hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 41px;
+            font-weight: 700;
+            color: #2d364d;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        /* Rating + reviews row */
+        .itin-hero-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+        }
+
+        .itin-hero-rated {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #2d364d;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 5px;
+        }
+
+        .itin-hero-stars {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .itin-hero-stars i {
+            color: #2d364d;
+            font-size: 13px;
+        }
+
+        .itin-hero-rating-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d364d;
+        }
+
+        .itin-hero-rev-count {
+            font-size: 13.5px;
+            color: #2d364d;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .itin-hero-sep {
+            color: var(--border);
+            font-size: 16px;
+        }
+
+        .itin-hero-provider {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .itin-hero-provider span {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* ══════════════════════════════
+       5-PHOTO GRID
+    ══════════════════════════════ */
+        .itin-photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* left big | right 2x2 */
+            grid-template-rows: 240px 240px;
+            gap: 5px;
+            border-radius: 14px 14px 0 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Big left photo — spans both rows */
+        .itin-photo-main {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Right 2×2 sub-grid */
+        .itin-photo-grid-right {
+            grid-column: 2;
+            grid-row: 1 / 3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 240px 240px;
+            gap: 5px;
+        }
+
+        .itin-photo-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Smooth zoom on hover */
+        .itin-photo-main img,
+        .itin-photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .itin-photo-main:hover img,
+        .itin-photo-thumb:hover img {
+            transform: scale(1.05);
+        }
+
+        /* "View all" button — bottom-right of last thumb */
+        .itin-viewall-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink);
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .itin-viewall-btn:hover {
+            background: #fff;
+        }
+
+        /* ══════════════════════════════
+       RESPONSIVE — tablet
+    ══════════════════════════════ */
+        @media (max-width: 860px) and (min-width: 641px) {
+
+            .itin-photo-grid,
+            .itin-photo-grid-right {
+                grid-template-rows: 190px 190px;
+            }
+        }
+
+        /* ══════════════════════════════
+       RESPONSIVE — mobile
+    ══════════════════════════════ */
+        @media (max-width: 640px) {
+
+            .itin-hero-inner {
+                padding: 18px 14px 0;
+            }
+
+            .itin-hero-name {
+                font-size: 20px;
+            }
+
+            /* Stack: big photo on top, 4 thumbs as horizontal scroll below */
+            .itin-photo-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                border-radius: 10px 10px 0 0;
+            }
+
+            .itin-photo-main {
+                grid-column: 1;
+                grid-row: 1;
+                height: 230px;
+            }
+
+            .itin-photo-grid-right {
+                grid-column: 1;
+                grid-row: 2;
+                display: flex;
+                /* switch to flex row for scroll */
+                overflow-x: auto;
+                gap: 5px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                /* no grid rows needed */
+            }
+
+            .itin-photo-grid-right::-webkit-scrollbar {
+                display: none;
+            }
+
+            .itin-photo-thumb {
+                flex: 0 0 150px;
+                height: 110px;
+                scroll-snap-align: start;
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .itin-hero-name {
+                font-size: 18px;
+            }
+
+            .itin-photo-main {
+                height: 200px;
+            }
+
+            .itin-photo-thumb {
+                flex: 0 0 130px;
+                height: 95px;
+            }
+        }
+
+        /* ─── LAYOUT ─── */
+        .itin-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            max-width: 1280px;
+            margin: 36px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* ─── LEFT SIDEBAR ─── */
+        .itin-left {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            min-width: 0;
+        }
+
+        /* section card base */
+        .itin-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            /* border: 1px solid #2d364d; */
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .itin-card-header {
+            padding: 0px 28px 0;
+        }
+
+        .itin-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #2d364d;
+            padding-top: 7px;
+            margin-bottom: 6px;
+        }
+
+        .itin-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 41px;
+            font-weight: 700;
+            color: #2d364d;
+            line-height: 1.25;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-body {
+            padding: 18px 28px 28px;
+        }
+
+        .about-text {
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: black;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .about-stat {
+            background: var(--gold-pale);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .about-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .about-stat-label {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ─── TOUR OVERVIEW ─── */
+        .overview-body {
+            padding: 18px 28px 28px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ov-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: white;
+            padding: 14px;
+            background: #a28046;
+            border-radius: 10px;
+            border: 1px solid #a28046;
+        }
+
+        /* .ov-item:hover{
+            background: #2d364d;
+        } */
+
+        .ov-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--gold);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .ov-label {
+            font-size: 15px;
+            color: rgb(255, 255, 255);
+            margin-bottom: 3px;
+        }
+
+        .ov-val {
+            font-size: 16.5px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* ─── HIGHLIGHTS ─── */
+        .highlights-body {
+            padding: 18px 28px 28px;
+        }
+
+        .highlights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hl-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #a28046;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .hl-item:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 18px rgba(162, 128, 70, 0.12);
+        }
+
+        .hl-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+            flex-shrink: 0;
+            min-width: 28px;
+        }
+
+        .hl-text strong {
+            display: block;
+            font-size: 15px;
+            color: white;
+            margin-bottom: 3px;
+        }
+
+        .hl-text span {
+            font-size: 14px;
+            color: white;
+        }
+
+        /* ─── DETAILED ITINERARY ─── */
+
+
+        /* ====== Day list ====== */
+
+        .detail-body {
+            padding: 18px 28px 28px;
+        }
+
+        .day-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .day-item {
+            position: relative;
+            padding-left: 52px;
+            padding-bottom: 28px;
+        }
+
+        .day-item:last-child {
+            padding-bottom: 0;
+        }
+
+        /* vertical line */
+        .day-item::before {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 38px;
+            bottom: 0;
+            width: 2px;
+            background: #a28046;
+        }
+
+        .day-item:last-child::before {
+            display: none;
+        }
+
+        /* icon dot (jaisa highlighted image me hai) */
+        .day-dot {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #a28046;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            box-shadow: #a28046;
+            z-index: 1;
+        }
+
+        /* small "DAY 01" label above title */
+        .day-eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #a28046;
+            margin-bottom: 3px;
+        }
+
+        .day-header {
+            padding: 6px 0 8px;
+        }
+
+        .day-title-grp strong {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .day-title-grp span.day-sub {
+            font-size: 13.5px;
+            color: #000000;
+        }
+
+        .day-content-inner {
+            padding: 4px 0 0;
+            font-size: 14.5px;
+            color: #000000;
+            line-height: 1.8;
+        }
+
+        .day-content-inner ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        .day-content-inner li {
+            margin-bottom: 5px;
+        }
+
+        .day-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        /* ====== View Full Itinerary show/hide ====== */
+
+        .extra-days {
+            display: grid;
+            grid-template-rows: 0fr;
+            overflow: hidden;
+            transition: grid-template-rows 0.5s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .extra-days.expanded {
+            grid-template-rows: 1fr;
+        }
+
+        .extra-days-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .view-full-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 0 0 52px;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .view-full-btn:hover {
+            color: var(--gold);
+        }
+
+        .view-full-btn i {
+            font-size: 11px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .view-full-btn.expanded i {
+            transform: rotate(180deg);
+        }
+
+        /* ─── INCLUDE / EXCLUDE ─── */
+        .inex-body {
+            padding: 18px 28px 28px;
+        }
+
+        .inex-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .inex-col-title {
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .inex-col-title.inc {
+            color: #a28046;
+        }
+
+        .inex-col-title.exc {
+            color: #a28046;
+        }
+
+        .inex-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .inex-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 15px;
+            color: black;
+            line-height: 1.5;
+        }
+
+        .inex-list li i {
+            font-size: 13px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .inc-icon {
+            color: var(--green);
+        }
+
+        .exc-icon {
+            color: var(--red);
+        }
+
+        /* ─── REVIEWS ─── */
+        .reviews-body {
+            padding: 18px 28px 28px;
+            overflow: hidden;
+        }
+
+        .reviews-track-outer {
+            overflow: hidden;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.5s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .review-card {
+            flex: 0 0 calc(50% - 10px);
+            background: white;
+            border: 1px solid #e8dcc8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .review-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .review-country {
+            font-size: 15px;
+            color: black;
+            margin-top: 2px;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            color: black;
+            line-height: 1.7;
+        }
+
+        .reviews-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .rev-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 13px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .rev-btn:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        .rev-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .rev-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+
+        .rev-dot.active {
+            background: var(--gold);
+        }
+
+        /* ─── RIGHT SIDEBAR ─── */
+        .itin-right {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+
+            position: sticky;
+            top: 120px;
+            align-self: start;
+        }
+
+        :root {
+            --gold: #a28046;
+            --gold-light: #d4a853;
+            --ink: #1a1a2e;
+            --dark-header: #2d364d;
+            --radius: 16px;
+            --border: #e8e2d9;
+            --white: #ffffff;
+            --green: #2e7d32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ─── CARD ─────────────────────────────────────── */
+        .booking-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+            /* overflow: clip; */
+            /* overflow: hidden ki jagah yahi laga */
+            /* max-width: 420px; */
+            width: 360px;
+            margin: 1rem auto;
+            font-family: 'Segoe UI', sans-serif;
+            /* position: sticky; */
+            /* top: 120px; */
+            z-index: 10;
+            /* yeh add kar */
+        }
+
+        /* ─── HEADER ────────────────────────────────────── */
+        .booking-header {
+            background: var(--dark-header);
+            padding: 20px 22px 16px;
+        }
+
+        .booking-price-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .booking-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .booking-per {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+        }
+
+        .booking-old {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: line-through;
+            margin-left: auto;
+            margin-bottom: 6px;
+        }
+
+        .booking-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffd580;
+            margin-top: 6px;
+        }
+
+        .booking-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .booking-rating-stars {
+            color: #ffd580;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .booking-rating span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ─── STEP INDICATOR ────────────────────────────── */
+        .steps-bar {
+            display: flex;
+            align-items: center;
+            padding: 14px 22px;
+            border-bottom: 1px solid var(--border);
+            background: #faf8f5;
+        }
+
+        .step-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--border);
+            color: #999;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        .step-dot.done {
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            transition: background 0.3s;
+        }
+
+        .step-line.done {
+            background: var(--gold);
+        }
+
+        /* ─── BODY / FORMS ──────────────────────────────── */
+        .booking-body {
+            padding: 20px 22px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 5px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--ink);
+            background: #fcfaf7;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: auto;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(162, 128, 70, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* ─── GUIDE OPTIONS ─────────────────────────────── */
+        .guide-opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .guide-opt {
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            cursor: pointer;
+            text-align: center;
+            background: #fcfaf7;
+            transition: all 0.2s;
+        }
+
+        .guide-opt:hover {
+            border-color: var(--gold);
+            background: #fdf8ef;
+        }
+
+        .guide-opt.selected {
+            border-color: var(--gold);
+            background: #fdf3e0;
+        }
+
+        .guide-opt-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .guide-opt-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .guide-opt-sub {
+            font-size: 10px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* ─── PRICE CALC ────────────────────────────────── */
+        .price-calc {
+            background: #fdf8ef;
+            border: 1px solid #f0d98e;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            border-top: 1px solid #e8d98a;
+            margin-top: 8px;
+            padding-top: 8px;
+        }
+
+        /* ─── BUTTONS ───────────────────────────────────── */
+        .avail-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .avail-btn:hover {
+            background: var(--dark-header);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(15, 25, 35, 0.22);
+        }
+
+        .avail-btn:active {
+            transform: translateY(0);
+        }
+
+        .avail-btn.outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            margin-top: 8px;
+        }
+
+        .avail-btn.outline:hover {
+            background: #fdf3e0;
+            color: var(--gold);
+            box-shadow: none;
+        }
+
+        /* ─── MISC ──────────────────────────────────────── */
+        .avail-note {
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .booking-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        .booking-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .booking-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: rgb(0, 0, 0)000;
+        }
+
+        .err-msg {
+            color: #c62828;
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ─── MODAL ─────────────────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 340px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .modal-check {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .modal-box h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-header);
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 11px 32px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--dark-header);
+        }
+
+        /* ─── CONTACT CTA SMALL ─── */
+        /* .contact-cta-card {
+            
+            background: #2d364d;
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+        } */
+
+        .contact-cta-card {
+            /* position: sticky; */
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            padding: 24px;
+            z-index: 1;
+            text-align: center;
+
+            background-image:
+                linear-gradient(rgba(15, 25, 35, 0.75),
+                    rgba(15, 25, 35, 0.75)),
+                url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .cta-sm-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+        }
+
+        .cta-sm-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .95);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+        }
+
+        .cta-sm-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            margin: 0 auto 14px;
+        }
+
+        .cta-sm-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .cta-sm-text {
+            font-size: 13px;
+            color: rgb(255, 255, 255);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .cta-sm-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            border-radius: 26px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .cta-sm-btn:hover {
+            background: var(--gold-light);
+        }
+
+        .cta-sm-btn.outline {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* .cta-sm-btn.outline:hover {
+            border-color: var(--gold);
+            color: #fff;
+            background: rgba(162, 128, 70, 0.15);
+        } */
+
+        /* ─── AVAILABILITY RESULT ─── */
+        .avail-result {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .avail-result.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        .avail-result.checking {
+            background: #fff8e1;
+            color: #f57f17;
+            border: 1px solid #ffe082;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .itin-layout {
+                grid-template-columns: 1fr 320px;
+                gap: 22px;
+            }
+
+            .review-card {
+                flex: 0 0 100%;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .itin-layout {
+                grid-template-columns: 1fr;
+                padding: 0 16px;
+                margin: 24px auto 48px;
+            }
+
+            .itin-right {
+                order: -1;
+            }
+
+            .booking-card {
+                position: static;
+            }
+
+            .inex-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .inex-grid>div:first-child {
+                margin-bottom: 20px;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .itin-hero {
+                height: 72vh;
+            }
+
+            .hero-content {
+                padding: 0 20px 40px;
+                max-width: 100%;
+            }
+
+            .hero-meta {
+                gap: 16px;
+            }
+
+            .itin-card-header {
+                padding: 18px 18px 0;
+            }
+
+            .about-body,
+            .overview-body,
+            .highlights-body,
+            .detail-body,
+            .inex-body,
+            .reviews-body {
+                padding: 14px 18px 22px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card {
+                padding: 16px;
+            }
+
+            .booking-body {
+                padding: 16px 18px;
+            }
+
+            .booking-header {
+                padding: 18px;
+            }
+
+            .booking-price {
+                font-size: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 992px) {
+            .itin-right {
+                position: sticky;
+                top: 120px;
+                align-self: start;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 991px) {
+            .itin-right {
+                position: static;
+                top: auto;
+            }
+        }
+
+        /* tour packages section */
+        .tour-packages-section {
+            padding: 31px 0;
+            background: #ffffff;
+        }
+
+        .tour-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .tour-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tour-heading span {
+            color: #b88a44;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .tour-heading h2 {
+            font-size: 42px;
+            font-family: 'Cormorant Garamond', serif;
+            margin: 15px 0;
+            color: #2d364d;
+        }
+
+        .tour-heading p {
+            max-width: 700px;
+            margin: auto;
+            color: #000000;
+            line-height: 1.7;
+        }
+
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .tour-item {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            transition: .3s;
+        }
+
+        .tour-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .tour-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #b88a44;
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .tour-content {
+            padding: 20px;
+        }
+
+        .tour-category {
+            color: #b88a44;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tour-content h3 {
+            font-size: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .tour-meta {
+            color: #000000;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .tour-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tour-footer small {
+            color: #000000;
+        }
+
+        .tour-footer h4 {
+            margin-top: 5px;
+            font-size: 24px;
+            color: #111827;
+        }
+
+        .tour-btn {
+            text-decoration: none;
+            background: #2d364d;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Tablet */
+        @media(max-width:991px) {
+
+            .tour-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tour-heading h2 {
+                font-size: 34px;
+            }
+        }
+
+        /* Mobile */
+        @media(max-width:576px) {
+
+            .tour-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tour-heading h2 {
+                font-size: 28px;
+            }
+
+            .tour-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .tour-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* gallery */
+        .gallery-section {
+            background: white;
+            padding: 64px 24px;
+        }
+
+        .gallery-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .gallery-tag {
+            display: inline-block;
+            background: #f0f4f8;
+            color: #0f1923;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .gallery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 700;
+            color: #2d364d;
+            margin-bottom: 10px;
+        }
+
+        .gallery-sub {
+            font-size: 17px;
+            color: #000000;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* Slider Wrap */
+        .gallery-slider-wrap {
+            position: relative;
+        }
+
+        /* Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-grid .gallery-item {
+            display: none;
+        }
+
+        .gallery-grid .gallery-item.g-visible {
+            display: block;
+        }
+
+        /* Gallery Item */
+        .gallery-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(.4, 0, .2, 1),
+                filter 0.6s ease;
+            filter: brightness(1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.75);
+        }
+
+        /* Overlay */
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(10, 20, 30, 0.88) 0%,
+                    rgba(10, 20, 30, 0.3) 50%,
+                    transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            gap: 8px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Camera icon */
+        .gallery-overlay::before {
+
+            font-size: 32px;
+            opacity: 0;
+            transform: translateY(12px) scale(0.8);
+            transition: opacity 0.4s 0.1s ease,
+                transform 0.4s 0.1s ease;
+            margin-bottom: 8px;
+        }
+
+        .gallery-item:hover .gallery-overlay::before {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Info slide up */
+        .gallery-info {
+            text-align: center;
+            transform: translateY(16px);
+            opacity: 0;
+            transition: transform 0.4s 0.15s ease,
+                opacity 0.4s 0.15s ease;
+        }
+
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .gallery-loc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Shine sweep effect */
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(to right,
+                    transparent,
+                    rgba(255, 255, 255, 0.12),
+                    transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::after {
+            left: 130%;
+        }
+
+        /* Dots */
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, width 0.3s;
+        }
+
+        .gallery-dot.active {
+            background: #0f1923;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* things to do css */
+        /* ══ THINGS TO DO SECTION ══ */
+        .ttd-section {
+            background: white;
+            padding: 18px 24px;
+        }
+
+        .ttd-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .ttd-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 700;
+            color: #2d364d;
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .ttd-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            align-items: start;
+        }
+
+        .ttd-item {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #818899;
+            background: var(--white);
+            transition: box-shadow 0.2s;
+        }
+
+        .ttd-item:hover {
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+
+        }
+
+        .ttd-item.open {
+            border-color: #2d364d;
+        }
+
+        .ttd-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .ttd-header:hover {
+            background: #f0f4f8;
+        }
+
+        .ttd-item.open .ttd-header {
+            background: #f0f4f8;
+        }
+
+        .ttd-num {
+            background: #2d364d;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ttd-item.open .ttd-num {
+            background: #0f1923;
+            color: #ffffff;
+        }
+
+        .ttd-name {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+
+        .ttd-icon {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.3s, color 0.2s;
+            line-height: 1;
+        }
+
+        .ttd-item.open .ttd-icon {
+            transform: rotate(45deg);
+            color: black;
+        }
+
+        .ttd-body {
+            max-height: 0;
+            overflow: hidden;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            padding: 0 14px;
+            transition: max-height 0.4s cubic-bezier(.4, 0, .2, 1),
+                padding 0.3s ease;
+            border-top: 0px solid var(--border);
+        }
+
+        .ttd-item.open .ttd-body {
+            max-height: 200px;
+            padding: 12px 14px 14px;
+            border-top: 1px solid var(--border);
+            color: black;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .ttd-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .ttd-section {
+                padding: 44px 16px;
+            }
+
+            .ttd-title {
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+
+            .ttd-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .ttd-name {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .ttd-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* mon section */
+        /* ══ MONUMENTS SECTION ══ */
+        .mon-section {
+            background: white;
+            padding: 64px 24px;
+        }
+
+        .mon-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .mon-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 700;
+            text-align: center;
+            color: #2d364d;
+            margin-bottom: 36px;
+        }
+
+        .mon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            align-items: start;
+        }
+
+        .mon-item {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--white);
+            transition: box-shadow 0.2s;
+        }
+
+        .mon-item.open {
+            border-color: #0f1923;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .mon-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .mon-header:hover {
+            background: #f0f4f8;
+        }
+
+        .mon-item.open .mon-header {
+            background: #f0f4f8;
+        }
+
+        .mon-num {
+            background: #2d364d;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mon-name {
+            flex: 1;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #0f1923;
+            line-height: 1.35;
+        }
+
+        .mon-icon {
+            font-size: 18px;
+            font-weight: 300;
+            color: #0f1923;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            line-height: 1;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mon-item.open .mon-icon {
+            transform: rotate(45deg);
+        }
+
+        .mon-body {
+            max-height: 0;
+            overflow: hidden;
+            font-size: 12.5px;
+            color: #000000;
+            line-height: 1.7;
+            padding: 0 14px;
+            border-top: 0px solid var(--border);
+            transition: max-height 0.4s cubic-bezier(.4, 0, .2, 1),
+                padding 0.3s ease;
+        }
+
+        .mon-item.open .mon-body {
+            max-height: 200px;
+            padding: 12px 14px 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .mon-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mon-section {
+                padding: 44px 16px;
+            }
+
+            .mon-title {
+                font-size: 22px;
+                margin-bottom: 22px;
+            }
+
+            .mon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .mon-name {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .mon-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <!-- OVERLAY -->
+    <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+
+        <!-- Top Bar -->
+        <div class="nav-topbar">
+            <div class="nav-topbar-left">
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="tel:+915622226431">+91 562 222 6431</a>
+                </div>
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <a href="mailto:hello@tajexplore.com">hello@tajexplore.com</a>
+                </div>
+                <div class="nav-topbar-item">
+                    <i class="fa-solid fa-clock"></i> Mon–Sat: 6 AM – 8 PM
+                </div>
+            </div>
+            <div class="nav-topbar-right">
+                <a class="social-icon" href="#" title="Facebook">f</a>
+                <a class="social-icon" href="#" title="Instagram">◈</a>
+                <a class="social-icon" href="#" title="YouTube">▶</a>
+                <a class="social-icon" href="#" title="Twitter">𝕏</a>
+                <a class="social-icon" href="#" title="WhatsApp">💬</a>
+            </div>
+        </div>
+
+        <!-- Main Bar -->
+        <div class="nav-mainbar">
+
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.png" alt="Taj Mahal Journey Logo" class="nav-logo-img">
+            </a>
+
+            <ul class="nav-links" id="desktopNav">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li class="nav-dropdown">
+                    <a href="category-page.html" class="nav-dropdown-toggle">Tour Packages <i
+                            class="fas fa-chevron-down nav-arrow"></i></a>
+                    <ul class="nav-dropdown-menu" id="desktopCatMenu">
+                        <li><a href="category-page.html"><i class="fas fa-layer-group"></i> All Tours</a></li>
+                    </ul>
+                </li>
+                <!-- <li><a href="#experiences">Experiences</a></li> -->
+                <li><a href="">Reviews</a></li>
+                <li><a href="#">Contact</a></li>
+                <!-- <li><a href="#">Our Branches</a></li> -->
+            </ul>
+
+            <div class="nav-right">
+                <button class="nav-icon-btn" title="Wishlist">♡</button>
+                <!-- <button class="nav-icon-btn" title="Account">👤</button> -->
+                <button class="nav-btn">+ Plan Your Trip</button>
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#" onclick="closeMenu()">🏠 Home</a>
+            <a href="#tours" onclick="closeMenu()">🎟️ About</a>
+            <a href="category-page.html" onclick="closeMenu()">📍 All Tours</a>
+            <div class="mob-cat-list" id="mobileCatMenu"></div>
+            <!-- <a href="#experiences" onclick="closeMenu()">✨ Experiences</a> -->
+            <a href="#reviews" onclick="closeMenu()">⭐ Reviews</a>
+            <a href="#about" onclick="closeMenu()">🕌 Contact</a>
+            <!-- <a href="#" onclick="closeMenu()">🏢 Our Branches</a> -->
+            <button class="mob-book-btn" onclick="closeMenu()">+ Plan Your Trip</button>
+        </div>
+
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <!-- ══════════════════════════════════════════
+     HERO SECTION — START
+══════════════════════════════════════════ -->
+
+
+    <!-- ─── MAIN LAYOUT ─── -->
+    <div class="itin-layout">
+
+        <!-- ════ LEFT SIDEBAR ════ -->
+        <div class="itin-left">
+            <div class="itin-hero-wrap">
+                <div class="itin-hero-inner">
+
+                    <!-- ── Title block above photos ── -->
+                    <div class="itin-hero-title-block">
+                        <div class="itin-hero-toprow">
+                            <div>
+                                <!-- Badge -->
+                                <!-- <div class="itin-hero-badge">
+                            <i class="fas fa-crown"></i> Premium Package
+                        </div> -->
+
+                                <!-- Tour / Package Name -->
+                                <h1 class="itin-hero-name">
+                                    Same Day Taj Mahal Tour
+                                </h1>
+
+                                <!-- Rating row -->
+                                <div class="itin-hero-meta-row">
+                                    <span class="itin-hero-rated">Top Rated</span>
+
+                                    <div class="itin-hero-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+
+                                    <span class="itin-hero-rating-val">4.9</span>
+
+                                    <span class="itin-hero-rev-count">297 reviews</span>
+
+                                    <span class="itin-hero-sep">·</span>
+
+                                    <!-- <span class="itin-hero-provider">
+                                Activity provider: <span>Steps To India</span>
+                            </span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ── /Title block ── -->
+
+                    <!-- ── 5-Photo Grid ── -->
+                    <div class="itin-photo-grid">
+
+                        <!-- Big left photo -->
+                        <div class="itin-photo-main">
+                            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900"
+                                alt="Taj Mahal at sunrise" />
+                        </div>
+
+                        <!-- 4 small right photos -->
+                        <div class="itin-photo-grid-right">
+
+                            <div class="itin-photo-thumb">
+                                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500"
+                                    alt="Delhi" />
+                            </div>
+
+                            <div class="itin-photo-thumb">
+                                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500"
+                                    alt="Jaipur" />
+                            </div>
+
+                            <div class="itin-photo-thumb">
+                                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80"
+                                    alt="Agra Fort" />
+                            </div>
+
+                            <!-- Last thumb — has View All button -->
+                            <div class="itin-photo-thumb">
+                                <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=500"
+                                    alt="Hawa Mahal Jaipur" />
+                                <!-- <button class="itin-viewall-btn">
+                            <i class="fas fa-images"></i> View all
+                        </button> -->
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ── /5-Photo Grid ── -->
+
+                </div>
+            </div>
+
+            <!-- ABOUT THIS TOUR -->
+            <!-- <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">About This Tour</div>
+                    <div class="itin-section-title">Experience the Heart of India</div>
+                </div>
+                <div class="about-body">
+                    <p class="about-text">The Golden Triangle is India's most iconic travel circuit, weaving together
+                        three UNESCO-inscribed worlds in one seamless journey. Begin in the pulsating lanes of Old
+                        Delhi, travel south to the eternally romantic Agra, then pivot west into the rose-hued majesty
+                        of Jaipur. Every sunrise brings a new monument, every dusk a new story. Our premium itinerary
+                        blends curated history with leisurely pacing so nothing feels rushed.</p>
+                    <p class="about-text">Private air-conditioned transport, hand-picked boutique stays, and a dedicated
+                        expert guide ensure you see beyond the postcard — into the living, breathing culture that makes
+                        this corner of the world unforgettable.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="about-stat-num">7</div>
+                            <div class="about-stat-label">Days</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-num">3</div>
+                            <div class="about-stat-label">Cities</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-num">14+</div>
+                            <div class="about-stat-label">Attractions</div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">About This Tour</div>
+                    <div class="itin-section-title">Experience the Heart of India</div>
+                </div>
+                <div class="about-body">
+                    <p class="about-text">Experience the timeless beauty of the Taj Mahal on a perfectly planned
+                        same-day journey to Agra. Travel comfortably from Delhi in a private air-conditioned vehicle and
+                        witness one of the world's most celebrated monuments up close. From the stunning white marble
+                        architecture of the Taj Mahal to the impressive Agra Fort, every moment of this tour is designed
+                        to showcase the rich heritage and grandeur of the Mughal era.</p>
+                    <p class="about-text">Our expertly curated itinerary combines convenience, comfort, and cultural
+                        discovery in a single day. With private transportation, a professional local guide, and seamless
+                        sightseeing arrangements, you'll enjoy a hassle-free experience while uncovering the fascinating
+                        history, craftsmanship, and stories behind Agra's most iconic landmarks before returning to
+                        Delhi the same day.</p>
+
+                </div>
+            </div>
+
+            <!-- TOUR OVERVIEW -->
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <!-- <div class="itin-section-label">Tour Overview</div> -->
+                    <div class="itin-section-title">About This Activity</div>
+                </div>
+                <div class="overview-body">
+                    <div class="overview-grid">
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div class="ov-label">Duration</div>
+                                <div class="ov-val">7 Days / 6 Nights</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-map-location-dot"></i></div>
+                            <div>
+                                <div class="ov-label">Destination</div>
+                                <div class="ov-val">Delhi, Agra, Jaipur</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-car"></i></div>
+                            <div>
+                                <div class="ov-label">Transport</div>
+                                <div class="ov-val">Private AC Vehicle</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-utensils"></i></div>
+                            <div>
+                                <div class="ov-label">Meals</div>
+                                <div class="ov-val">Breakfast Daily</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-hotel"></i></div>
+                            <div>
+                                <div class="ov-label">Accommodation</div>
+                                <div class="ov-val">4–5 Star Hotels</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-language"></i></div>
+                            <div>
+                                <div class="ov-label">Guide</div>
+                                <div class="ov-val">Expert English Guide</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="ov-label">Group Size</div>
+                                <div class="ov-val">Min 2 – Max 16</div>
+                            </div>
+                        </div>
+                        <div class="ov-item">
+                            <div class="ov-icon"><i class="fas fa-plane-departure"></i></div>
+                            <div>
+                                <div class="ov-label">Pickup</div>
+                                <div class="ov-val">Delhi Airport / Hotel</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- TOUR HIGHLIGHTS -->
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">Tour Highlights</div>
+                    <div class="itin-section-title">What Makes This Special</div>
+                </div>
+                <div class="highlights-body">
+                    <div class="highlights-list">
+                        <div class="hl-item">
+                            <div class="hl-num">01</div>
+                            <div class="hl-text"><strong>Sunrise at the Taj Mahal</strong><span>Witness the world's most
+                                    iconic monument glow pink-gold at dawn — an experience that stops time.</span></div>
+                        </div>
+                        <div class="hl-item">
+                            <div class="hl-num">02</div>
+                            <div class="hl-text"><strong>Old Delhi Heritage Walk</strong><span>Navigate spice-scented
+                                    lanes of Chandni Chowk, Jama Masjid & Red Fort with an expert storyteller.</span>
+                            </div>
+                        </div>
+                        <div class="hl-item">
+                            <div class="hl-num">03</div>
+                            <div class="hl-text"><strong>Elephant-back Amber Fort Ascent</strong><span>Ride in Rajput
+                                    tradition up to the hilltop Amber Fort and explore its mirror palace.</span></div>
+                        </div>
+                        <div class="hl-item">
+                            <div class="hl-num">04</div>
+                            <div class="hl-text"><strong>Live Cooking Class</strong><span>Learn to cook authentic
+                                    Rajasthani dal baati churma from a local family in Jaipur.</span></div>
+                        </div>
+                        <div class="hl-item">
+                            <div class="hl-num">05</div>
+                            <div class="hl-text"><strong>Rooftop Sunset Dining</strong><span>Private rooftop dinner
+                                    overlooking the Taj with live classical sitar — pure romance.</span></div>
+                        </div>
+                        <div class="hl-item">
+                            <div class="hl-num">06</div>
+                            <div class="hl-text"><strong>Luxury Boutique Stays</strong><span>Hand-curated heritage
+                                    havelis and modern luxury properties, each with a sense of place.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED ITINERARY -->
+            <!-- DETAILED ITINERARY -->
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">Day-by-Day</div>
+                    <div class="itin-section-title">Detailed Itinerary</div>
+                </div>
+                <div class="detail-body">
+                    <div class="day-items" id="dayItems">
+
+                        <!-- Day 1 -->
+                        <div class="day-item">
+                            <div class="day-dot"><i class="fas fa-plane-arrival"></i></div>
+                            <div class="day-header">
+                                <div class="day-title-grp">
+                                    <span class="day-eyebrow">Day 1</span>
+                                    <strong>Arrival in Delhi</strong>
+                                    <span class="day-sub">Welcome dinner &amp; orientation</span>
+                                </div>
+                            </div>
+                            <div class="day-content-inner">
+                                Our representative receives you at Indira Gandhi International Airport and transfers
+                                you to your hotel in central Delhi. After freshening up, enjoy a welcome dinner at a
+                                rooftop restaurant with skyline views.
+                                <ul>
+                                    <li>Airport welcome &amp; hotel check-in</li>
+                                    <li>Welcome dinner with tour briefing</li>
+                                    <li>Overnight: The Claridges / ITC Maurya (similar)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 -->
+                        <div class="day-item">
+                            <div class="day-dot"><i class="fas fa-landmark"></i></div>
+                            <div class="day-header">
+                                <div class="day-title-grp">
+                                    <span class="day-eyebrow">Day 2</span>
+                                    <strong>Old &amp; New Delhi</strong>
+                                    <span class="day-sub">Red Fort, Jama Masjid, Qutub Minar</span>
+                                </div>
+                            </div>
+                            <div class="day-content-inner">
+                                Full day exploring Delhi's layered history. Begin in Old Delhi with a rickshaw ride
+                                through Chandni Chowk, visit Jama Masjid, then head south to New Delhi's Humayun's
+                                Tomb and Qutub Minar.
+                                <ul>
+                                    <li>Rickshaw ride through Chandni Chowk</li>
+                                    <li>Jama Masjid &amp; Red Fort complex</li>
+                                    <li>Humayun's Tomb (UNESCO)</li>
+                                    <li>Qutub Minar (UNESCO)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Days 3+ : hidden until "View Full Itinerary" is clicked -->
+                        <div class="extra-days" id="extraDays">
+                            <div class="extra-days-inner">
+
+                                <!-- Day 3 -->
+                                <div class="day-item">
+                                    <div class="day-dot"><i class="fas fa-route"></i></div>
+                                    <div class="day-header">
+                                        <div class="day-title-grp">
+                                            <span class="day-eyebrow">Day 3</span>
+                                            <strong>Delhi → Agra</strong>
+                                            <span class="day-sub">Agra Fort, Itmad-ud-Daulah</span>
+                                        </div>
+                                    </div>
+                                    <div class="day-content-inner">
+                                        Morning drive to Agra on the Yamuna Expressway (approx. 3.5 hrs). Arrive,
+                                        check-in,
+                                        then visit the red sandstone grandeur of Agra Fort and the delicate
+                                        Itmad-ud-Daulah,
+                                        called the "Baby Taj."
+                                        <ul>
+                                            <li>Scenic expressway drive to Agra</li>
+                                            <li>Agra Fort (UNESCO) guided tour</li>
+                                            <li>Itmad-ud-Daulah Mausoleum</li>
+                                            <li>Overnight rooftop dinner with Taj views</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Day 4 -->
+                                <div class="day-item">
+                                    <div class="day-dot"><i class="fas fa-sun"></i></div>
+                                    <div class="day-header">
+                                        <div class="day-title-grp">
+                                            <span class="day-eyebrow">Day 4</span>
+                                            <strong>Taj Mahal Sunrise</strong>
+                                            <span class="day-sub">Fatehpur Sikri → Jaipur</span>
+                                        </div>
+                                    </div>
+                                    <div class="day-content-inner">
+                                        The centrepiece of the entire journey. Enter the Taj Mahal at first light before
+                                        the
+                                        crowds arrive and watch the marble shift from silver to gold. Depart for the
+                                        ghost
+                                        Mughal capital of Fatehpur Sikri, then continue to Jaipur.
+                                        <ul>
+                                            <li>Early sunrise entry — Taj Mahal (UNESCO)</li>
+                                            <li>Photography session with expert guide</li>
+                                            <li>Fatehpur Sikri abandoned city tour</li>
+                                            <li>Evening arrival in Jaipur — Pink City</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- View Full Itinerary toggle -->
+                    <button class="view-full-btn" id="viewFullBtn" onclick="toggleFullItinerary()">
+                        <span>View Full Itinerary</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INCLUDE / EXCLUDE -->
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">What's Covered</div>
+                    <div class="itin-section-title">Inclusions &amp; Exclusions</div>
+                </div>
+                <div class="inex-body">
+                    <div class="inex-grid">
+                        <div>
+                            <div class="inex-col-title inc"><i class="fas fa-circle-check"></i> Included</div>
+                            <ul class="inex-list">
+                                <li><i class="fas fa-check inc-icon"></i> 6 nights boutique / luxury accommodation</li>
+                                <li><i class="fas fa-check inc-icon"></i> Daily breakfast &amp; select dinners</li>
+                                <li><i class="fas fa-check inc-icon"></i> Private AC vehicle throughout</li>
+                                <li><i class="fas fa-check inc-icon"></i> Expert English-speaking guide</li>
+                                <li><i class="fas fa-check inc-icon"></i> All monument entrance fees</li>
+                                <li><i class="fas fa-check inc-icon"></i> Taj Mahal sunrise permit</li>
+                                <li><i class="fas fa-check inc-icon"></i> Elephant ride at Amber Fort</li>
+                                <li><i class="fas fa-check inc-icon"></i> Jaipur cooking class</li>
+                                <li><i class="fas fa-check inc-icon"></i> Airport/station transfers</li>
+                                <li><i class="fas fa-check inc-icon"></i> All applicable taxes &amp; GST</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="inex-col-title exc"><i class="fas fa-circle-xmark"></i> Excluded</div>
+                            <ul class="inex-list">
+                                <li><i class="fas fa-xmark exc-icon"></i> International &amp; domestic flights</li>
+                                <li><i class="fas fa-xmark exc-icon"></i> Visa fees &amp; travel insurance</li>
+                                <li><i class="fas fa-xmark exc-icon"></i> Lunches &amp; beverages</li>
+                                <li><i class="fas fa-xmark exc-icon"></i> Camera / video fees (some sites)</li>
+                                <li><i class="fas fa-xmark exc-icon"></i> Personal shopping &amp; tips</li>
+                                <li><i class="fas fa-xmark exc-icon"></i> Anything not listed above</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="itin-card">
+                <div class="itin-card-header">
+                    <div class="itin-section-label">Guest Reviews</div>
+                    <div class="itin-section-title">What Travellers Say</div>
+                </div>
+                <div class="reviews-body">
+                    <div class="reviews-track-outer">
+                        <div class="reviews-track" id="reviewsTrack">
+
+                            <div class="review-card">
+                                <div class="review-top">
+                                    <img class="review-avatar" src="https://randomuser.me/api/portraits/women/44.jpg"
+                                        alt="Sarah" />
+                                    <div>
+                                        <div class="review-name">Sarah Mitchell</div>
+                                        <div class="review-country">🇬🇧 United Kingdom</div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                                <p class="review-text">"Our guide Pushpendra's knowledge of Mughal history was
+                                    incredibly detailed yet so engaging. He made us experience not just the monument,
+                                    but the emotion and grandeur behind it."</p>
+                            </div>
+
+                            <div class="review-card">
+                                <div class="review-top">
+                                    <img class="review-avatar" src="https://randomuser.me/api/portraits/men/32.jpg"
+                                        alt="Marco" />
+                                    <div>
+                                        <div class="review-name">Marco Rinaldi</div>
+                                        <div class="review-country">🇮🇹 Italy</div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                                <p class="review-text">"Perfetto! The cooking class in Jaipur was a highlight I didn't
+                                    expect. Private car made all the difference — no crowded buses, pure comfort. Highly
+                                    recommend for couples or families."</p>
+                            </div>
+
+                            <div class="review-card">
+                                <div class="review-top">
+                                    <img class="review-avatar" src="https://randomuser.me/api/portraits/women/68.jpg"
+                                        alt="Aisha" />
+                                    <div>
+                                        <div class="review-name">Aisha Tanaka</div>
+                                        <div class="review-country">🇯🇵 Japan</div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                                    </div>
+                                </div>
+                                <p class="review-text">"Everything was seamless. Our guide Raj knew every corner, every
+                                    story. The rooftop dinner in Agra with Taj Mahal lit up in the moonlight —
+                                    priceless. Cannot recommend enough."</p>
+                            </div>
+
+                            <div class="review-card">
+                                <div class="review-top">
+                                    <img class="review-avatar" src="https://randomuser.me/api/portraits/men/76.jpg"
+                                        alt="David" />
+                                    <div>
+                                        <div class="review-name">David Okonkwo</div>
+                                        <div class="review-country">🇺🇸 United States</div>
+                                        <div class="review-stars"><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                </div>
+                                <p class="review-text">"Booked for my wife's birthday. She cried at the Taj. That alone
+                                    made every rupee worth it. The team handled everything — we just had to show up.
+                                    Flawless five-star service throughout."</p>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="reviews-nav">
+                        <button class="rev-btn" id="revPrev" onclick="slideReview(-1)"><i
+                                class="fas fa-chevron-left"></i></button>
+                        <div class="rev-dots" id="revDots"></div>
+                        <button class="rev-btn" id="revNext" onclick="slideReview(1)"><i
+                                class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end .itin-left -->
+
+        <!-- ════ RIGHT SIDEBAR ════ -->
+
+
+        <div class="itin-right">
+
+            <!-- BOOKING CARD -->
+            <div class="booking-card">
+
+                <!-- Header -->
+                <div class="booking-header">
+                    <div class="booking-price-row">
+                        <div>
+                            <div class="booking-price">₹42,500</div>
+                            <div class="booking-per">per person</div>
+                        </div>
+                        <div class="booking-old">₹58,000</div>
+                    </div>
+                    <div class="booking-tag">🔥 27% Off — Limited Slots</div>
+                    <div class="booking-rating">
+                        <span class="booking-rating-stars">★★★★★</span>
+                        <span>4.9 (387 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Step Indicator -->
+                <div class="steps-bar">
+                    <div class="step-wrap">
+                        <div class="step-dot active" id="sd1">1</div>
+                        <div class="step-label">Details</div>
+                    </div>
+                    <div class="step-line" id="sl1"></div>
+                    <div class="step-wrap">
+                        <div class="step-dot" id="sd2">2</div>
+                        <div class="step-label">Guide</div>
+                    </div>
+                    <div class="step-line" id="sl2"></div>
+                    <div class="step-wrap">
+                        <div class="step-dot" id="sd3">3</div>
+                        <div class="step-label">Info</div>
+                    </div>
+                </div>
+
+                <!-- ── STEP 1 : Tour Details ── -->
+                <div class="booking-body" id="step1">
+                    <div class="form-group">
+                        <label class="form-label">Tour Date</label>
+                        <input type="date" class="form-control" id="tourDate" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Adults</label>
+                            <select class="form-control" id="adults">
+                                <option>1 Adult</option>
+                                <option selected>2 Adults</option>
+                                <option>3 Adults</option>
+                                <option>4 Adults</option>
+                                <option>5+ Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Children</label>
+                            <select class="form-control" id="children">
+                                <option selected>0 Children</option>
+                                <option>1 Child</option>
+                                <option>2 Children</option>
+                                <option>3 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Language</label>
+                        <select class="form-control" id="accom">
+                            <option>English</option>
+                            <option selected>Japanese</option>
+                            <option>Spanish</option>
+                            <option>German</option>
+                        </select>
+                    </div>
+                    <div class="err-msg" id="errStep1">⚠ Please select a tour date first.</div>
+                    <button class="avail-btn" onclick="goStep2()">📅 Check Availability</button>
+                    <!-- <p class="avail-note">🛡 Free cancellation up to 30 days before tour</p> -->
+                    <hr class="booking-divider" />
+                    <ul class="booking-features">
+                        <li> Free cancellation
+                            Cancel up to 24 hours in advance for a full refund.</li>
+                        <li>🔒 Reserve now & pay later
+                            Keep your travel plans flexible — book your spot and pay nothing today.</li>
+                        <!-- <li>🎧 24/7 on-tour support</li>
+                        <li>🔄 Flexible date changes</li>
+                        <li>🏅 IATA Accredited Agency</li> -->
+                    </ul>
+                </div>
+
+                <!-- ── STEP 2 : Guide Selection ── -->
+                <div class="booking-body hidden" id="step2">
+                    <p style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5">
+                        Choose your guide type. Your guide will be assigned based on your preference.
+                    </p>
+                    <label class="form-label">Select Guide Type</label>
+                    <div class="guide-opts">
+                        <div class="guide-opt" onclick="selectGuide(this,'English Speaking Guide',0)" data-price="0">
+                            <div class="guide-opt-icon">🗣</div>
+                            <div class="guide-opt-name">English</div>
+                            <div class="guide-opt-sub">Included</div>
+                        </div>
+                        <div class="guide-opt" onclick="selectGuide(this,'Hindi Speaking Guide',0)" data-price="0">
+                            <div class="guide-opt-icon">🇮🇳</div>
+                            <div class="guide-opt-name">Hindi</div>
+                            <div class="guide-opt-sub">Included</div>
+                        </div>
+                        <div class="guide-opt" onclick="selectGuide(this,'Expert Historian Guide',2500)"
+                            data-price="2500">
+                            <div class="guide-opt-icon">🏛</div>
+                            <div class="guide-opt-name">Historian</div>
+                            <div class="guide-opt-sub">+₹2,500</div>
+                        </div>
+                        <div class="guide-opt" onclick="selectGuide(this,'Photography Guide',3500)" data-price="3500">
+                            <div class="guide-opt-icon">📸</div>
+                            <div class="guide-opt-name">Photographer</div>
+                            <div class="guide-opt-sub">+₹3,500</div>
+                        </div>
+                    </div>
+                    <div class="err-msg" id="errStep2">⚠ Please select a guide type.</div>
+                    <button class="avail-btn" style="margin-top:14px" onclick="goStep3()">Continue →</button>
+                    <button class="avail-btn outline" onclick="goBack(1)">← Back</button>
+                </div>
+
+                <!-- ── STEP 3 : User Info + Payment ── -->
+                <div class="booking-body hidden" id="step3">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="uname" placeholder="Full name" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone / WhatsApp</label>
+                        <input type="tel" class="form-control" id="uphone" placeholder="+91 00000 00000" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="uemail" placeholder="you@example.com" />
+                    </div>
+
+                    <!-- Price Breakdown -->
+                    <div class="price-calc">
+                        <div class="price-row"><span>Base price (per person)</span><span>₹42,500</span></div>
+                        <div class="price-row" id="pAdults"></div>
+                        <div class="price-row" id="pGuide"></div>
+                        <div class="price-row" id="pAccom"></div>
+                        <div class="price-total"><span>Total Amount</span><span id="pTotal"></span></div>
+                    </div>
+
+                    <div class="err-msg" id="errStep3">⚠ Please fill all details.</div>
+                    <button class="avail-btn" onclick="payArrival()">💵 Pay on Arrival</button>
+                    <button class="avail-btn outline" onclick="payPaypal()">🅿 Pay via PayPal</button>
+                    <button class="avail-btn outline" onclick="goBack(2)">← Back</button>
+                </div>
+
+            </div><!-- end .booking-card -->
+
+
+            <!-- ═══════════════════════════════════════════════════
+     THANK YOU MODAL
+════════════════════════════════════════════════════ -->
+            <div class="modal-overlay hidden" id="thankModal">
+                <div class="modal-box">
+                    <div class="modal-check">✅</div>
+                    <h2>Booking Confirmed!</h2>
+                    <p id="thankMsg">Thank you! Your booking has been received. Our team will contact you on WhatsApp
+                        within 2 hours.</p>
+                    <button class="modal-close" onclick="closeModal()">Done</button>
+                </div>
+            </div>
+
+            <!-- CONTACT CTA SMALL -->
+            <div class="contact-cta-card">
+                <div class="cta-sm-icon"><i class="fas fa-headset"></i></div>
+                <div class="cta-sm-title">Need Help Booking?</div>
+                <p class="cta-sm-text">Our travel experts are available 9 AM – 9 PM daily. Get a customised itinerary,
+                    group discounts, or visa assistance in minutes.</p>
+                <a href="tel:+919876543210" class="cta-sm-btn"><i class="fas fa-phone"></i> Call Us Now</a>
+                <a href="https://wa.me/919876543210" class="cta-sm-btn outline"><i class="fab fa-whatsapp"></i> Chat on
+                    WhatsApp</a>
+            </div>
+
+        </div><!-- end .itin-right -->
+
+    </div><!-- end .itin-layout -->
+
+    <!-- things -->
+    <!-- things to do  -->
+    <!-- THINGS TO DO SECTION -->
+    <section class="ttd-section">
+        <div class="ttd-inner">
+            <h2 class="ttd-title">Things to do near Taj Mahal</h2>
+
+            <div class="ttd-grid">
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">1</span>
+                        <span class="ttd-name">Things to do in Agra</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Agra is home to three UNESCO World Heritage Sites — Taj Mahal, Agra Fort, and Fatehpur
+                        Sikri. Explore Mughal history, taste local Petha sweets, and enjoy a sunset boat ride on the
+                        Yamuna River.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">2</span>
+                        <span class="ttd-name">Things to do in Delhi</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        India's capital offers Red Fort, Qutub Minar, India Gate, and vibrant markets like Chandni
+                        Chowk. A perfect starting point for your Taj Mahal journey via the Gatimaan Express.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">3</span>
+                        <span class="ttd-name">Things to do in Jaipur</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        The Pink City dazzles with Amber Fort, Hawa Mahal, and City Palace. Combine it with Agra on
+                        the Golden Triangle Tour for an unforgettable Rajasthan experience.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">4</span>
+                        <span class="ttd-name">Things to do in Mathura</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Just 58 km from Agra, Mathura is the birthplace of Lord Krishna. Visit Krishnajanmabhoomi
+                        Temple, attend the evening Ganga Aarti, and explore colorful ghats along the Yamuna.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">5</span>
+                        <span class="ttd-name">Things to do in Fatehpur Sikri</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A UNESCO World Heritage ghost city built by Emperor Akbar in 1571. Explore the Buland
+                        Darwaza — one of the world's largest gateways — and the stunning Mughal palace complex.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">6</span>
+                        <span class="ttd-name">Things to do in Vrindavan</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A sacred town 10 km from Mathura, filled with over 5,000 temples. The ISKCON temple and
+                        Banke Bihari Temple are must-visits, especially during Holi and Janmashtami celebrations.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">7</span>
+                        <span class="ttd-name">Things to do in Gwalior</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        Only 120 km from Agra, Gwalior Fort is one of India's most magnificent hill forts. Don't
+                        miss the Sas-Bahu temples and the stunning Jai Vilas Palace museum.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">8</span>
+                        <span class="ttd-name">Things to do in Lucknow</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        The City of Nawabs is famous for Bara Imambara, Chota Imambara, and its world-renowned
+                        Awadhi cuisine. A great add-on destination for culture lovers visiting Uttar Pradesh.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">9</span>
+                        <span class="ttd-name">Things to do in Varanasi</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        One of the world's oldest living cities on the banks of the Ganges. Witness the magical
+                        Ganga Aarti at Dashashwamedh Ghat, take a sunrise boat ride, and explore ancient temples.
+                    </div>
+                </div>
+
+                <div class="ttd-item">
+                    <div class="ttd-header" onclick="toggleTTD(this)">
+                        <span class="ttd-num">10</span>
+                        <span class="ttd-name">Things to do in Orchha</span>
+                        <span class="ttd-icon">+</span>
+                    </div>
+                    <div class="ttd-body">
+                        A hidden gem 230 km from Agra, Orchha has stunning medieval temples and palaces. The Ram
+                        Raja Temple and Jehangir Mahal are breathtaking examples of Bundela architecture.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MONUMENTS SECTION -->
+    <section class="mon-section">
+        <div class="mon-inner">
+            <h2 class="mon-title">Popular Monuments to Visit in Agra</h2>
+
+            <div class="mon-grid">
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">1</span>
+                        <span class="mon-name">Taj Mahal</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">One of the Seven Wonders of the World, the Taj Mahal was built by Emperor
+                        Shah
+                        Jahan in memory of his wife Mumtaz Mahal. This white marble mausoleum is a UNESCO World
+                        Heritage
+                        Site and the most visited monument in India.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">2</span>
+                        <span class="mon-name">Agra Fort</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">A massive red sandstone fort on the banks of the Yamuna River, Agra Fort
+                        served as the main residence of the Mughal emperors. It is also a UNESCO World Heritage Site
+                        and
+                        offers stunning views of the Taj Mahal.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">3</span>
+                        <span class="mon-name">Fatehpur Sikri</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Built by Emperor Akbar in 1571, Fatehpur Sikri was the Mughal capital for
+                        14
+                        years. The Buland Darwaza — one of the world's largest gateways — and the Jama Masjid make
+                        it a
+                        must-visit UNESCO heritage site near Agra.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">4</span>
+                        <span class="mon-name">Mehtab Bagh</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located directly across the Yamuna River from the Taj Mahal, Mehtab Bagh
+                        (Moonlit Garden) offers the most spectacular sunset and full moon views of the Taj. It is
+                        believed Shah Jahan planned a black marble Taj Mahal here.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">5</span>
+                        <span class="mon-name">Itmad-ud-Daula (Baby Taj)</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Often called the Baby Taj, this beautiful mausoleum was built by Empress
+                        Nur
+                        Jahan for her father. It was the first Mughal structure to be entirely built in white marble
+                        with inlaid semi-precious stones, inspiring the Taj Mahal itself.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">6</span>
+                        <span class="mon-name">Akbar's Tomb, Sikandra</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located 10 km from Agra in Sikandra, the tomb of Emperor Akbar is a blend
+                        of
+                        Hindu, Islamic, and Christian architectural styles. The massive gateway decorated with white
+                        marble mosaics is a masterpiece of Mughal architecture.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">7</span>
+                        <span class="mon-name">Jama Masjid Agra</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Built in 1648 by Shah Jahan's daughter Jahanara Begum, the Jama Masjid of
+                        Agra
+                        is one of the largest mosques in India. Its stunning red sandstone and white marble
+                        construction
+                        can accommodate over 10,000 worshippers at once.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">8</span>
+                        <span class="mon-name">Chini Ka Rauza</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">A hidden gem in Agra, Chini Ka Rauza is the tomb of Allama Afzal Khan
+                        Mullah,
+                        a poet and prime minister of Shah Jahan. The monument is known for its exquisite
+                        Chinese-style
+                        glazed tile work — unique in all of Mughal architecture.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">9</span>
+                        <span class="mon-name">Ram Bagh</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Believed to be the oldest surviving Mughal garden in India, Ram Bagh was
+                        laid
+                        out by Emperor Babur in 1528. Situated on the Yamuna riverbank, this historic garden follows
+                        the
+                        classic Persian charbagh (four-garden) layout design.</div>
+                </div>
+
+                <div class="mon-item">
+                    <div class="mon-header" onclick="toggleMon(this)">
+                        <span class="mon-num">10</span>
+                        <span class="mon-name">Mariam's Tomb</span>
+                        <span class="mon-icon">+</span>
+                    </div>
+                    <div class="mon-body">Located in Sikandra near Agra, Mariam's Tomb is the resting place of
+                        Mariam-uz-Zamani, wife of Emperor Akbar and mother of Emperor Jahangir. The tomb is built in
+                        red
+                        sandstone with beautiful Mughal architectural details.</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- related tours  -->
+    <section class="tour-packages-section">
+        <div class="tour-container">
+
+            <div class="tour-heading">
+                <!-- <span>POPULAR TOURS</span> -->
+                <h2>You May Also Like These Tours</h2>
+                <p>Looking for more experiences? Browse our most popular Taj Mahal, Agra, tours,
+                    designed to offer unforgettable cultural and historical journeys across North India.
+                </p>
+            </div>
+
+            <div class="tour-grid">
+
+                <!-- CARD -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Best Seller</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • From Delhi</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Trip with Transfers</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.9 Rating
+                            <span>•</span>
+                            ⏱ 12 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$49</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate card -->
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Private Car • 5★ Meal</div>
+
+                        <h3>From Delhi: Private Taj Mahal & Agra Day Tour with 5★ Meal</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Gatimaan Express</div>
+
+                        <h3>From Delhi: Taj Mahal & Agra Tour by Gatimaan Express Train</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tour-item">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80" alt="Tour">
+                        <div class="tour-badge">Popular</div>
+                    </div>
+
+                    <div class="tour-content">
+                        <div class="tour-category">Walking • Sunrise</div>
+
+                        <h3>Taj Mahal: Express Entry Ticket for Sunrise Tour with Guide</h3>
+
+                        <div class="tour-meta">
+                            ⭐ 4.8 Rating
+                            <span>•</span>
+                            ⏱ 8 Hours
+                        </div>
+
+                        <div class="tour-footer">
+                            <div>
+                                <small>Starting From</small>
+                                <h4>$39</h4>
+                            </div>
+
+                            <a href="#" class="tour-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Aur cards isi structure me add kar -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- client gallery -->
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <div class="gallery-inner">
+
+            <div class="gallery-header">
+                <!-- <span class="gallery-tag">📸 Client Gallery</span> -->
+                <h2 class="gallery-title">Memories from Our Travellers</h2>
+                <p class="gallery-sub">Real photos shared by our happy customers from their Taj Mahal experience.
+                </p>
+            </div>
+
+            <div class="gallery-slider-wrap">
+                <div class="gallery-grid" id="galleryGrid">
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip1.jpeg" alt="Taj Mahal">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Rahul & Priya</div>
+                                <div class="gallery-loc">📍 Agra, India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clinettrip2.jpg" alt="Sunrise Tour">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Thomas & Family</div>
+                                <div class="gallery-loc">📍 Sunrise Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip3.jpeg" alt="Taj View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Amira & Leon</div>
+                                <div class="gallery-loc">📍 Taj Mahal Gate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip4.jpeg" alt="Agra Fort">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Noelle & Mike</div>
+                                <div class="gallery-loc">📍 Agra Fort</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip5.jpg" alt="Golden Triangle">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Antoine & Sophie</div>
+                                <div class="gallery-loc">📍 Golden Triangle Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip6.png" alt="Yamuna View">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Ankit & Neha</div>
+                                <div class="gallery-loc">📍 Yamuna Boat Ride</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip7.jpeg" alt="Tour Group">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Leo & Friends</div>
+                                <div class="gallery-loc">📍 Group Tour</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/clienttrip8.jpeg" alt="Mughal Garden">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <div class="gallery-name">Amara & James</div>
+                                <div class="gallery-loc">📍 Mughal Garden</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- <div class="gallery-cta">
+                <p>Share your Taj Mahal moments with us!</p>
+                <a href="#" class="gallery-cta-btn">📸 Tag @TajExplore</a>
+            </div> -->
+
+        </div>
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer>
+        <div class="footer-glow-1"></div>
+        <div class="footer-glow-2"></div>
+
+        <!-- Newsletter Band -->
+        <div class="footer-newsletter">
+            <div class="footer-nl-inner">
+                <div class="footer-nl-text">
+                    <h3>Get exclusive tour deals & travel tips</h3>
+                    <p>Join 50,000+ travellers who receive early-bird offers, hidden gems, and Taj Mahal travel
+                        guides
+                        every week.</p>
+                </div>
+                <div class="footer-nl-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button>Subscribe →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-grid">
+
+                <!-- Brand column -->
+                <div>
+                    <div class="footer-brand-logo">
+                        <div class="footer-logo-icon">🕌</div>
+                        <div class="footer-brand-name">Taj Mahal<span>Journey</span></div>
+                    </div>
+                    <p class="footer-brand-desc">Your trusted gateway to the Taj Mahal and Agra's magnificent Mughal
+                        heritage. Curated tours, skip-the-line access, and memories that last a lifetime.</p>
+                    <div class="footer-social">
+                        <div class="s-btn" title="Facebook">f</div>
+                        <div class="s-btn" title="Instagram">◈</div>
+                        <div class="s-btn" title="Twitter">𝕏</div>
+                        <div class="s-btn" title="YouTube">▶</div>
+                        <div class="s-btn" title="LinkedIn">in</div>
+                    </div>
+                    <div class="footer-awards">
+                        <div class="award-badge"><span class="aw-icon">🏅</span> Best Tour Operator 2025</div>
+                        <div class="award-badge"><span class="aw-icon">✅</span> Govt. Certified Guides</div>
+                        <div class="award-badge"><span class="aw-icon">🛡️</span> Safe Travel Verified</div>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div>
+                    <div class="footer-col-title">Explore</div>
+                    <ul class="footer-links">
+                        <li><a href="#">🎟️ Tours & Tickets</a></li>
+                        <li><a href="#">🌅 Sunrise Tours</a></li>
+                        <li><a href="#">🔒 Private Tours</a></li>
+                        <li><a href="#">🏰 Golden Triangle</a></li>
+                        <li><a href="#">🌙 Night Tours</a></li>
+                        <li><a href="#">🚂 Train Packages</a></li>
+                        <li><a href="#">🚤 Boat Cruises</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press & Media</a></li>
+                        <li><a href="#">Travel Blog</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                        <li><a href="#">Partner with Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <div class="footer-col-title">Contact Us</div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-val">+91 562 222 6431</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-val">hello@tajexplore.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-label">Address</div>
+                            <div class="contact-val">Tajganj, Agra, UP 282001, India</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <div class="contact-label">Hours</div>
+                            <div class="contact-val">Mon–Sat: 6 AM – 8 PM IST</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="footer-divider">
+
+            <!-- Payment row -->
+            <div class="footer-pay-row">
+                <span class="pay-label">We Accept</span>
+                <div class="pay-icons">
+                    <div class="pay-icon">VISA</div>
+                    <div class="pay-icon">MC</div>
+                    <div class="pay-icon">AMEX</div>
+                    <div class="pay-icon">PayPal</div>
+                    <div class="pay-icon">GPay</div>
+                    <div class="pay-icon">UPI</div>
+                    <div class="pay-icon">Klarna</div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="footer-bottom">
+                <div class="footer-copy">
+                    © 2026 TajMahal Journey. All rights reserved. ·
+                    <a href="#">Privacy Policy</a> ·
+                    <a href="#">Terms</a>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Sitemap</a>
+                    <a href="#">Cookie Settings</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <button class="footer-lang">🌐 EN / USD $</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // NAVBAR
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').style.boxShadow =
+                window.scrollY > 20 ? '0 4px 20px rgba(0,0,0,0.12)' : '0 2px 12px rgba(0,0,0,0.09)';
+        });
+
+        // MOBILE MENU
+        // ── NAVBAR HAMBURGER ──
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const ham = document.getElementById('hamburger');
+            const overlay = document.getElementById('menuOverlay');
+            const isOpen = menu.classList.toggle('open');
+            ham.classList.toggle('open', isOpen);
+            overlay.classList.toggle('show', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('menuOverlay').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+        // Scroll pe navbar shadow
+        window.addEventListener('scroll', function () {
+            document.getElementById('navbar').style.boxShadow =
+                window.scrollY > 10
+                    ? '0 4px 20px rgba(0,0,0,0.13)'
+                    : '0 2px 12px rgba(0,0,0,0.09)';
+        });
+
+        // ─── HERO SLIDESHOW ───
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+
+        function goSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            goSlide((currentSlide + 1) % slides.length);
+        }, 4500);
+
+        // ─── DAY ACCORDION ───
+        function toggleFullItinerary() {
+            const extra = document.getElementById('extraDays');
+            const btn = document.getElementById('viewFullBtn');
+            const label = btn.querySelector('span');
+            const expanded = extra.classList.toggle('expanded');
+            btn.classList.toggle('expanded', expanded);
+            label.textContent = expanded ? 'Hide Itinerary' : 'View Full Itinerary';
+        }
+
+        // ─── SCROLL REVEAL for day items ───
+        const dayItems = document.querySelectorAll('.day-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        dayItems.forEach(el => observer.observe(el));
+
+        // ─── REVIEWS SLIDER ───
+        let revCurrent = 0;
+        const track = document.getElementById('reviewsTrack');
+        const revDotsContainer = document.getElementById('revDots');
+        const cards = track.querySelectorAll('.review-card');
+        const visibleCount = () => window.innerWidth < 600 ? 1 : 2;
+        const totalGroups = () => Math.ceil(cards.length / visibleCount());
+
+        function buildRevDots() {
+            revDotsContainer.innerHTML = '';
+            for (let i = 0; i < totalGroups(); i++) {
+                const d = document.createElement('button');
+                d.className = 'rev-dot' + (i === revCurrent ? ' active' : '');
+                d.onclick = () => goReview(i);
+                revDotsContainer.appendChild(d);
+            }
+        }
+
+        function goReview(n) {
+            revCurrent = Math.max(0, Math.min(n, totalGroups() - 1));
+            const cardW = cards[0].offsetWidth + 20;
+            track.style.transform = `translateX(-${revCurrent * visibleCount() * cardW}px)`;
+            buildRevDots();
+        }
+
+        function slideReview(dir) { goReview(revCurrent + dir); }
+
+        buildRevDots();
+        window.addEventListener('resize', () => { goReview(0); });
+
+        // Auto slide reviews
+        setInterval(() => {
+            goReview((revCurrent + 1) % totalGroups());
+        }, 3800);
+
+        // ─── AVAILABILITY CHECK ───
+        /* ── State ── */
+        let selGuideName = null;
+        let selGuidePrice = 0;
+
+        /* ── Accommodation price map ── */
+        const accomExtra = {
+            '4 Star Standard': 0,
+            '4 Star Premium': 2500,
+            '5 Star Luxury': 8000,
+            'Heritage Haveli': 5500
+        };
+
+        /* ── Step 1 → Step 2 ── */
+        function goStep2() {
+            const date = document.getElementById('tourDate').value;
+            if (!date) {
+                document.getElementById('errStep1').style.display = 'block';
+                return;
+            }
+            document.getElementById('errStep1').style.display = 'none';
+            switchStep(1, 2);
+        }
+
+        /* ── Guide selection ── */
+        function selectGuide(el, name, price) {
+            document.querySelectorAll('.guide-opt').forEach(g => g.classList.remove('selected'));
+            el.classList.add('selected');
+            selGuideName = name;
+            selGuidePrice = price;
+            document.getElementById('errStep2').style.display = 'none';
+        }
+
+        /* ── Step 2 → Step 3 ── */
+        function goStep3() {
+            if (!selGuideName) {
+                document.getElementById('errStep2').style.display = 'block';
+                return;
+            }
+            calcPrice();
+            switchStep(2, 3);
+        }
+
+        /* ── Price calculation ── */
+        function calcPrice() {
+            const adultsStr = document.getElementById('adults').value;
+            const adults = parseInt(adultsStr) || 2;
+            const base = 42500;
+            const accom = document.getElementById('accom').value;
+            const aExtra = accomExtra[accom] || 0;
+            const total = (base + selGuidePrice + aExtra) * adults;
+
+            document.getElementById('pAdults').innerHTML =
+                '<span>Adults (' + adults + '×)</span><span>×' + adults + '</span>';
+
+            document.getElementById('pGuide').innerHTML = selGuidePrice > 0
+                ? '<span>' + selGuideName + '</span><span>+₹' + selGuidePrice.toLocaleString('en-IN') + '</span>'
+                : '<span>' + selGuideName + '</span><span>Included</span>';
+
+            document.getElementById('pAccom').innerHTML = aExtra > 0
+                ? '<span>' + accom + '</span><span>+₹' + aExtra.toLocaleString('en-IN') + '</span>'
+                : '<span>' + accom + '</span><span>Included</span>';
+
+            document.getElementById('pTotal').textContent =
+                '₹' + total.toLocaleString('en-IN');
+        }
+
+        /* ── Validate Step 3 ── */
+        function validateStep3() {
+            const n = document.getElementById('uname').value.trim();
+            const p = document.getElementById('uphone').value.trim();
+            const e = document.getElementById('uemail').value.trim();
+            if (!n || !p || !e) {
+                document.getElementById('errStep3').style.display = 'block';
+                return false;
+            }
+            document.getElementById('errStep3').style.display = 'none';
+            return true;
+        }
+
+        /* ── Payment buttons ── */
+        function payArrival() {
+            if (!validateStep3()) return;
+            document.getElementById('thankMsg').textContent =
+                'Thank you! Your booking is confirmed with Pay on Arrival. Our team will WhatsApp you within 2 hours with all details. 🙏';
+            document.getElementById('thankModal').classList.remove('hidden');
+        }
+
+        function payPaypal() {
+            if (!validateStep3()) return;
+            document.getElementById('thankMsg').textContent =
+                'Thank you! Your PayPal payment request has been sent. Once confirmed, you will receive a WhatsApp confirmation within 30 minutes. 🙏';
+            document.getElementById('thankModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('thankModal').classList.add('hidden');
+        }
+
+        /* ── Back navigation ── */
+        function goBack(fromStep) {
+            switchStep(fromStep, fromStep - 1);
+        }
+
+        /* ── Step switcher + indicator updater ── */
+        function switchStep(from, to) {
+            document.getElementById('step' + from).classList.add('hidden');
+            document.getElementById('step' + to).classList.remove('hidden');
+
+            /* update dots and lines */
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById('sd' + i);
+                dot.className = 'step-dot' + (i < to ? ' done' : i === to ? ' active' : '');
+            }
+            for (let i = 1; i <= 2; i++) {
+                const line = document.getElementById('sl' + i);
+                line.className = 'step-line' + (i < to ? ' done' : '');
+            }
+        }
+
+        // gallery
+        (function () {
+            const itemsPerSlide = window.innerWidth <= 860 ? 2 : 4;
+            let currentSlide = 0;
+            const items = document.querySelectorAll('#galleryGrid .gallery-item');
+            const dots = document.querySelectorAll('#galleryDots .gallery-dot');
+            const totalSlides = Math.ceil(items.length / itemsPerSlide);
+
+            function showSlide(n) {
+                currentSlide = (n + totalSlides) % totalSlides;
+                items.forEach((item, i) => {
+                    const start = currentSlide * itemsPerSlide;
+                    item.classList.toggle('g-visible', i >= start && i < start + itemsPerSlide);
+                });
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+            }
+
+            window.goGallery = function (n) {
+                clearInterval(galleryTimer);
+                showSlide(n);
+                galleryTimer = setInterval(() => showSlide(currentSlide + 1), 3000);
+            };
+
+            showSlide(0);
+            var galleryTimer = setInterval(() => showSlide(currentSlide + 1), 3000);
+        })();
+
+        // ttd
+        // things to do
+        function toggleTTD(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            // Sab band karo pehle
+            document.querySelectorAll('.ttd-item').forEach(i => i.classList.remove('open'));
+            // Agar pehle band tha toh open karo
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // mon js
+        function toggleMon(header) {
+            const item = header.parentElement;
+            const grid = item.closest('.mon-grid');
+            const isOpen = item.classList.contains('open');
+            grid.querySelectorAll('.mon-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.mon-icon').textContent = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                header.querySelector('.mon-icon').textContent = '−';
+            }
+        }
+    </script>
+    <script src="js/api.js"></script>
+    <script src="js/itinerary-dynamic.js"></script>
+</body>
+
+</html>
